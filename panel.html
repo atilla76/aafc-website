@@ -5789,13 +5789,28 @@ function puGs1(s){
   if(s[0]==='('){var re=/\((\d{2,4})\)([^(]*)/g,m;while((m=re.exec(s))){var ai=m[1],v=m[2].trim();if(ai==='01')o.gtin=v;else if(ai==='10')o.lot=v;else if(ai==='21')o.serial=v;else if(ai==='17')o.exp=v;}}
   else{s=s.replace(/^\](d2|C1|Q3|e0)/,'').replace(/^\x1d/,'');
     if(/^\d{8}$|^\d{12,14}$/.test(s)){o.gtin=('00000000000000'+s).slice(-14);return o;}
-    var i=0,G='\x1d';while(i<s.length){var ai2=s.substr(i,2);i+=2;
-      if(ai2==='01'){o.gtin=s.substr(i,14);i+=14;}else if(ai2==='17'){o.exp=s.substr(i,6);i+=6;}
-      else if(ai2==='10'||ai2==='21'){var j=s.indexOf(G,i);var end=j<0?s.length:j;
-        // no FNC1: a following "17yymmdd" or "21" is the usual next field
-        if(j<0){var k=s.slice(i).search(/17\d{6}(10|21|$)/);if(k>0)end=i+k;}
-        var v2=s.slice(i,end);if(ai2==='10')o.lot=v2;else o.serial=v2;i=end+(s[end]===G?1:0);}
-      else break;}}
+    // GS1 application identifiers: fixed-length ones (e.g. 11 production date on device UDI labels) and variable
+    // ones such as 710-714 (national drug numbers on EU boxes: DE PZN, FR CIP, ES CN, PT…) are skipped, not fatal
+    var FX={'00':18,'01':14,'02':14,'03':14,'04':16,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6,'20':2},
+      V2=['10','21','22','30','37','90','91','92','93','94','95','96','97','98','99'],V3=['240','241','242','250','251','400','710','711','712','713','714'];
+    if(!/^(00|01|02|10|11|17|21)/.test(s))return o;
+    var i=0,G='\x1d';while(i+2<=s.length){if(s[i]===G){i++;continue;}
+      var ai2=s.substr(i,2),ai3=s.substr(i,3),ai,len=null;
+      if(FX[ai2]!=null){ai=ai2;len=FX[ai2];}
+      else if(/^3[1-6]$/.test(ai2)){ai=s.substr(i,4);len=6;}
+      else if(ai2==='41'){ai=ai3;len=13;}
+      else if(V2.indexOf(ai2)>=0)ai=ai2;
+      else if(V3.indexOf(ai3)>=0)ai=ai3;
+      else if(s.substr(i,4)==='7240')ai='7240';
+      else break;
+      i+=ai.length;var end;
+      if(len!=null)end=Math.min(i+len,s.length);
+      else{var j=s.indexOf(G,i);end=j<0?s.length:j;
+        // keyboard-wedge readers may drop FNC1: a following "17yymmdd" / "21…" / "10…" is the usual next field
+        if(j<0&&(ai==='10'||ai==='21')){var k=s.slice(i).search(/17\d{6}(10|21|$)/);if(k>0)end=i+k;}}
+      var v2=s.slice(i,end);
+      if(ai==='01'||(ai==='02'&&!o.gtin))o.gtin=v2;else if(ai==='17')o.exp=v2;else if(ai==='10')o.lot=v2;else if(ai==='21')o.serial=v2;
+      i=end;}}
   if(o.exp&&/^\d{6}$/.test(o.exp)){var y=2000+parseInt(o.exp.slice(0,2)),mo=parseInt(o.exp.slice(2,4)),dd=parseInt(o.exp.slice(4,6));if(!dd)dd=new Date(y,mo,0).getDate();o.expiry=y+'-'+String(mo).padStart(2,'0')+'-'+String(dd).padStart(2,'0');}
   return o;
 }

@@ -2723,7 +2723,7 @@ async function fnEsmmPdf(btn,id){var t=btn.textContent;btn.disabled=true;btn.tex
 // receipt PDF: the function returns the file itself; shown as blob:klirena.com/… (storage address never appears)
 async function einvPdfOpen(id){
   var w=window.open('','_blank');
-  var r=await db.functions.invoke('einvoice-pdf',{body:{entry_id:id}}),d=r.data||{},err=d.error;
+  var r=(await einvProv())==='klirena'?await einvInvoke({action:'pdf',entry_id:id}):await db.functions.invoke('einvoice-pdf',{body:{entry_id:id}}),d=r.data||{},err=d.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
   if(err||!d.pdf){if(w)w.close();alert(mxTr('PDF could not be opened','PDF açılamadı')+': '+vfEinvErr(String(err||'pdf_not_ready')));return;}
   var bin=atob(d.pdf),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
@@ -2732,7 +2732,7 @@ async function einvPdfOpen(id){
 }
 async function fnEsmmOne(btn,id){
   btn.disabled=true;btn.textContent='…';
-  var r=await db.functions.invoke('einvoice',{body:{action:'issue',entry_id:id}}),err=r.data&&r.data.error;
+  var r=await einvInvoke({action:'issue',entry_id:id}),err=r.data&&r.data.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
   if(err)alert(mxTr('e-Document failed','e-Belge kesilemedi')+': '+vfEinvErr(String(err)));
   fnLoad();
@@ -2809,7 +2809,7 @@ async function fnMkIssue(){
   var ins=await db.from('finance_entries').insert(row).select('id').single();
   if(ins.error){msg.innerHTML='<span style="color:#E05555">'+mxE(ins.error.message)+'</span>';btns.forEach(function(b){b.disabled=false;});return;}
   if(p&&fnMk.to==='b')await db.from('patients').update({billing:rc}).eq('id',p.id);
-  var r=await db.functions.invoke('einvoice',{body:{action:'issue',entry_id:ins.data.id}}),err=r.data&&r.data.error;
+  var r=await einvInvoke({action:'issue',entry_id:ins.data.id}),err=r.data&&r.data.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
   fnLoad();
   if(err){msg.innerHTML='<span style="color:#E05555">Kesilemedi: '+mxE(vfEinvErr(String(err)))+'</span><div class="hint" style="margin:4px 0 0">Kayıt muhasebeye eklendi; düzeltip e-SMM sekmesinden tekrar gönderebilirsiniz.</div>';btns.forEach(function(b){b.disabled=false;});return;}
@@ -2917,7 +2917,7 @@ async function fnBulkIssue(){
   var btn=document.getElementById('fnBulkBtn');if(btn){btn.disabled=true;btn.textContent='…';}
   var ok=0,bad=0;
   for(var i=0;i<todo.length;i++){
-    var r=await db.functions.invoke('einvoice',{body:{action:'issue',entry_id:todo[i].id}});var err=r.data&&r.data.error;
+    var r=await einvInvoke({action:'issue',entry_id:todo[i].id});var err=r.data&&r.data.error;
     if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err='error';}}
     if(err){bad++;if(err==='not_configured'||err==='auth_failed'||err==='vat_rate_missing')break;}else ok++;
   }
@@ -2978,7 +2978,7 @@ function fnView(v){
     if(!list.length){b.innerHTML=chips+'<div class="imp-step" style="color:rgba(245,241,235,.4)">No entries in this period</div>';return;}
     b.innerHTML=chips+'<table class="fmt"><tr><th>Date</th><th>Type</th><th>Category</th><th>Patient</th><th>Payment method</th><th>Description</th><th>Invoice no</th><th style="text-align:right">Amount</th></tr>'+list.map(function(e){
       var inc=e.kind==='income',p=e.patients;
-      return '<tr style="cursor:pointer" onclick="'+(e.category==='refund'?'fnRefundModal':'fnEntryModal')+'(\''+e.id+'\')"><td>'+mxDate(e.entry_date)+'</td><td>'+(inc?'Income':e.category==='stock'?'<span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(212,184,150,.14);color:#D4B896">'+mxE(mxTr('STOCK','STOK'))+'</span>':'Expense')+'</td><td>'+mxE(fnCat(e.category))+'</td><td>'+mxE(p?(p.name||'')+' '+(p.surname||''):'')+'</td><td>'+mxE(fnMeth(e.method))+'</td><td>'+mxE(e.description||'')+'</td><td>'+mxE(e.invoice_no||'')+(e.einvoice_status==='issued'?' <span style="color:#6FCF97;font-size:11px;font-weight:700">e-Arşiv ✓</span>':e.einvoice_status==='error'?' <span style="color:#F0A28F;font-size:11px;font-weight:700">'+mxE(mxTr('Failed','Hata'))+'</span>':e.einvoice_status==='deferred'?' <span style="color:#D4963A;font-size:11px;font-weight:700">'+mxE(mxTr('To be issued later','Sonra kesilecek'))+'</span>':e.einvoice_status==='cancelled'?' <span style="color:#F0A28F;font-size:11px;font-weight:700">'+mxE(mxTr('Cancelled','İptal edildi'))+'</span>':(fnEinv&&fnUninv(e)?'<span style="color:#D4963A;font-size:11px;font-weight:700">'+mxE(mxTr('Not invoiced','Faturasız'))+'</span>':''))+'</td><td style="text-align:right;color:'+(inc?'#3AB06A':'#C0614A')+'">'+(inc?'+':'−')+mxMoney(e.amount)+'</td></tr>';}).join('')+'</table>';
+      return '<tr style="cursor:pointer" onclick="'+(e.category==='refund'?'fnRefundModal':'fnEntryModal')+'(\''+e.id+'\')"><td>'+mxDate(e.entry_date)+'</td><td>'+(inc?'Income':e.category==='stock'?'<span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(212,184,150,.14);color:#D4B896">'+mxE(mxTr('STOCK','STOK'))+'</span>':'Expense')+'</td><td>'+mxE(fnCat(e.category))+'</td><td>'+mxE(p?(p.name||'')+' '+(p.surname||''):'')+'</td><td>'+mxE(fnMeth(e.method))+'</td><td>'+mxE(e.description||'')+'</td><td>'+mxE(e.invoice_no||'')+(e.einvoice_status==='issued'?' <span style="color:#6FCF97;font-size:11px;font-weight:700">'+mxE(einvCountry()==='90'?'e-Arşiv':mxTr('Invoice','Fatura'))+' ✓</span>':e.einvoice_status==='error'?' <span style="color:#F0A28F;font-size:11px;font-weight:700">'+mxE(mxTr('Failed','Hata'))+'</span>':e.einvoice_status==='deferred'?' <span style="color:#D4963A;font-size:11px;font-weight:700">'+mxE(mxTr('To be issued later','Sonra kesilecek'))+'</span>':e.einvoice_status==='cancelled'?' <span style="color:#F0A28F;font-size:11px;font-weight:700">'+mxE(mxTr('Cancelled','İptal edildi'))+'</span>':(fnEinv&&fnUninv(e)?'<span style="color:#D4963A;font-size:11px;font-weight:700">'+mxE(mxTr('Not invoiced','Faturasız'))+'</span>':''))+'</td><td style="text-align:right;color:'+(inc?'#3AB06A':'#C0614A')+'">'+(inc?'+':'−')+mxMoney(e.amount)+'</td></tr>';}).join('')+'</table>';
   }else if(v==='recv'){
     if(!fnRecv.length){b.innerHTML='<div class="imp-step" style="color:rgba(245,241,235,.4)">No open receivables.</div>';return;}
     b.innerHTML='<table class="fmt"><tr><th>Patient</th><th>Phone</th><th style="text-align:right">Balance due</th><th>Overdue</th><th>Next installment</th><th></th></tr>'+fnRecv.map(function(x){
@@ -4741,7 +4741,12 @@ var ST_ITEMS=[
 var setSel='clinic',stMoved=false;
 function stIsTr(){return (clinic&&(clinic.phone_country==='+90'||clinic.currency==='TRY'))||LANG==='tr';}
 // e-invoice integrations by clinic country: 90 Türkiye (e-SMM), 351 Portugal (InvoiceXpress), 34 Spain (B2Brouter / VERI*FACTU)
-function einvCountry(){var d=String((clinic&&clinic.phone_country)||'').replace('+','');if(d)return ['90','351','34'].indexOf(d)>=0?d:'';if(clinic&&clinic.currency==='TRY')return '90';return {tr:'90',pt:'351',es:'34'}[LANG]||'';}
+function einvCountry(){var d=String((clinic&&clinic.phone_country)||'').replace('+','');if(d)return d;if(clinic&&clinic.currency==='TRY')return '90';return {tr:'90',pt:'351',es:'34',fr:'33',de:'49',it:'39',ru:'7',ko:'82',zh:'86'}[LANG]||'44';}
+function einvHasProvider(){return ['90','351','34'].indexOf(einvCountry())>=0;}
+// Klirena PDF invoice: same actions as 'einvoice' but served by einvoice-klirena
+var EINV_PROV=null;
+async function einvProv(refresh){if(EINV_PROV===null||refresh){var r=await db.rpc('einvoice_provider');EINV_PROV=(r.data)||'manual';}return EINV_PROV;}
+async function einvInvoke(body){var p=await einvProv();return db.functions.invoke(p==='klirena'?'einvoice-klirena':'einvoice',{body:body});}
 function einvDocName(){return einvCountry()==='90'?'e-SMM':mxTr('Invoice','Fatura');}
 function stNav(){
   var el=document.getElementById('stNav');if(!el)return;
@@ -4965,7 +4970,7 @@ async function stEinvLoad(){
   var r=await db.rpc('get_einvoice_settings');stEi=r.data||{};var s=stEi,iss=s.issuer||{},b=document.getElementById('st-einvoice-f');if(!b)return;
   var prov=s.provider||'manual';
   b.innerHTML=stHead('einvoice')+'<div class="imp-step">'+
-    '<label class="st-l">'+mxE(mxTr('Provider','Sağlayıcı'))+'</label><select class="mi" id="eiProv" onchange="stEinvVis()">'+[['manual',mxTr('I issue them elsewhere (manual)','Başka yerden kesiyorum (manuel)')]].concat({'90':[['parasut','Paraşüt'],['nilvera','Nilvera'],['isnet','İşNet (Nette Fatura)']],'351':[['invoicexpress','InvoiceXpress']],'34':[['b2brouter','B2Brouter (VERI*FACTU)']]}[einvCountry()]||[]).map(function(x){return '<option value="'+x[0]+'"'+(prov===x[0]?' selected':'')+'>'+mxE(x[1])+'</option>';}).join('')+'</select>'+
+    '<label class="st-l">'+mxE(mxTr('Provider','Sağlayıcı'))+'</label><select class="mi" id="eiProv" onchange="stEinvVis()">'+[['manual',mxTr('I issue them elsewhere (manual)','Başka yerden kesiyorum (manuel)')]].concat({'90':[['parasut','Paraşüt'],['nilvera','Nilvera'],['isnet','İşNet (Nette Fatura)']],'351':[['invoicexpress','InvoiceXpress']],'34':[['b2brouter','B2Brouter (VERI*FACTU)']]}[einvCountry()]||[['klirena',mxTr('Klirena PDF invoice','Klirena PDF fatura')]]).map(function(x){return '<option value="'+x[0]+'"'+(prov===x[0]?' selected':'')+'>'+mxE(x[1])+'</option>';}).join('')+'</select>'+
     '<div id="eiBox">'+
       '<div class="st-grid"><div id="eiDocW"><label class="st-l">'+mxE(mxTr('Document','Belge'))+'</label><select class="mi" id="eiDoc"><option value="e_smm"'+(s.doc_type!=='e_archive'?' selected':'')+'>e-SMM</option><option value="e_archive"'+(s.doc_type==='e_archive'?' selected':'')+'>e-Arşiv</option></select></div>'+
         '<div id="eiEnvW"><label class="st-l">'+mxE(mxTr('Environment','Ortam'))+'</label><select class="mi" id="eiEnv"><option value="live"'+(s.environment!=='test'?' selected':'')+'>'+mxE(mxTr('Live','Gerçek'))+'</option><option value="test"'+(s.environment==='test'?' selected':'')+'>Test</option></select></div></div>'+
@@ -4976,8 +4981,9 @@ async function stEinvLoad(){
       '<div id="eiIsn"><h3>İşNet</h3><div class="hint">'+mxE('Şifre gerekmez: İşNet, Klirena\'yı VKN/TCKN\'niz ve sabit sunucu adresimizle tanır. Test ortamında makbuzlar İşNet\'in test firmasına kesilir, gerçek değildir.')+'<br>'+mxE('Kesilen makbuzlar Nette Fatura\'da (nettefatura.isnet.net.tr) görünür.')+'</div></div>'+
       '<div id="eiIx"><h3>InvoiceXpress</h3><div class="st-grid">'+stField('eiIxAcc',mxTr('Account name (the part before .app.invoicexpress.com)','Hesap adı (.app.invoicexpress.com öncesi)'),s.provider==='invoicexpress'?s.company_id:'')+stField('eiIxKey','API key','',s.has_client_secret?mxTr('saved — leave empty to keep','kayıtlı — değiştirmek istemiyorsan boş bırak'):'','password')+'</div><div class="hint">'+mxE(mxTr('InvoiceXpress › Settings › API. Issues a certified invoice-receipt (fatura-recibo); with 0% VAT the exemption M07 (art. 9 CIVA) is used.','InvoiceXpress › Ayarlar › API. Sertifikalı fatura-makbuz (fatura-recibo) keser; KDV %0 ise M07 muafiyeti (CIVA md. 9) kullanılır.'))+'</div></div>'+
       '<div id="eiB2"><h3>B2Brouter · VERI*FACTU</h3><div class="st-grid">'+stField('eiB2Acc',mxTr('Account ID','Hesap numarası'),s.provider==='b2brouter'?s.company_id:'')+stField('eiB2Key','API key','',s.has_client_secret?mxTr('saved — leave empty to keep','kayıtlı — değiştirmek istemiyorsan boş bırak'):'','password')+stField('eiB2Ser',mxTr('Series','Seri'),s.provider==='b2brouter'?s.series:'','T')+'</div><div class="hint">'+mxE(mxTr('Issues a simplified invoice (ticket) and registers it with VERI*FACTU (AEAT). Turn on VERI*FACTU in your B2Brouter account first. Keys starting with test_ use the sandbox.','Basitleştirilmiş fatura (ticket) keser ve VERI*FACTU\'ya (AEAT) bildirir. Önce B2Brouter hesabınızda VERI*FACTU\'yu açın. test_ ile başlayan anahtarlar deneme ortamını kullanır.'))+'</div></div>'+
+      stEinvKlHtml(s.provider==='klirena'?iss:{})+
       '<div id="eiIss"><h3>'+mxE(mxTr('Issuer','Düzenleyen'))+'</h3><div class="st-grid">'+stField('eiTax',mxTr('Tax / ID number','VKN / TCKN'),iss.tax_number)+stField('eiIName',mxTr('Name / title','Ad soyad / unvan'),iss.name)+stField('eiOff',mxTr('Tax office','Vergi dairesi'),iss.tax_office)+stField('eiCity',mxTr('City','İl'),iss.city)+stField('eiDist',mxTr('District','İlçe'),iss.district)+'</div>'+stField('eiAddr',mxTr('Address','Adres'),iss.address)+'</div>'+
-      '<div class="st-grid">'+stField('eiSvc',mxTr('Service name on the receipt','Makbuzdaki hizmet adı'),s.service_name,mxTr('Medical service','Muayene ve tedavi hizmeti'))+'<div><label class="st-l">'+mxE(mxTr('VAT rate %','KDV oranı %'))+'</label><input class="mi" id="eiVat" type="number" min="0" max="30" step="1" value="'+(s.vat_rate!=null?s.vat_rate:'')+'"></div>'+
+      '<div class="st-grid">'+stField('eiSvc',mxTr('Service name on the receipt','Makbuzdaki hizmet adı'),s.service_name,mxTr('Medical service','Muayene ve tedavi hizmeti'))+'<div id="eiVatW"><label class="st-l">'+mxE(mxTr('VAT rate %','KDV oranı %'))+'</label><input class="mi" id="eiVat" type="number" min="0" max="30" step="1" value="'+(s.vat_rate!=null?s.vat_rate:'')+'"></div>'+
         '<div><label class="st-l">'+mxE(einvCountry()==='90'?mxTr('On the fee screen, “Issue e-SMM” starts','Ücret ekranında “e-SMM oluştur”'):mxTr('On the fee screen, “Issue invoice” starts','Ücret ekranında “Fatura kes”'))+'</label><select class="mi" id="eiMode"><option value="ask"'+(s.issue_mode!=='auto'?' selected':'')+'>'+mxE(mxTr('switched off','kapalı başlar'))+'</option><option value="auto"'+(s.issue_mode==='auto'?' selected':'')+'>'+mxE(mxTr('switched on','açık başlar'))+'</option></select></div></div>'+
       '<label style="display:flex;gap:8px;align-items:center;margin:12px 0;font-size:14px"><input type="checkbox" id="eiOn"'+(s.enabled?' checked':'')+'> '+mxE(einvCountry()==='90'?mxTr('Turn on e-SMM sending','e-SMM gönderimini aç'):mxTr('Turn on invoice sending','Fatura gönderimini aç'))+'</label>'+
     '</div>'+
@@ -4987,27 +4993,48 @@ async function stEinvLoad(){
 }
 function stEinvVis(){var p=document.getElementById('eiProv').value;document.getElementById('eiBox').style.display=p==='manual'?'none':'block';
   document.getElementById('eiPar').style.display=p==='parasut'?'block':'none';document.getElementById('eiNil').style.display=p==='nilvera'?'block':'none';
-  document.getElementById('eiIsn').style.display=p==='isnet'?'block':'none';document.getElementById('eiIx').style.display=p==='invoicexpress'?'block':'none';document.getElementById('eiB2').style.display=p==='b2brouter'?'block':'none';document.getElementById('eiIss').style.display=p==='nilvera'||p==='isnet'?'block':'none';
+  document.getElementById('eiIsn').style.display=p==='isnet'?'block':'none';document.getElementById('eiIx').style.display=p==='invoicexpress'?'block':'none';document.getElementById('eiB2').style.display=p==='b2brouter'?'block':'none';document.getElementById('eiKl').style.display=p==='klirena'?'block':'none';document.getElementById('eiVatW').style.display=p==='klirena'&&document.getElementById('eiKlMode').value!=='standard'?'none':'';if(p==='klirena')stKlPreset(false);document.getElementById('eiIss').style.display=p==='nilvera'||p==='isnet'?'block':'none';
   document.getElementById('eiDocW').style.display=p==='parasut'?'block':'none';document.getElementById('eiEnvW').style.display=p==='nilvera'||p==='isnet'?'block':'none';
   document.getElementById('eiTestB').style.display=p==='manual'?'none':'';}
 async function stEinvSave(){
   var p=document.getElementById('eiProv').value,par=p==='parasut',vat=document.getElementById('eiVat').value;
-  var ix=p==='invoicexpress',b2=p==='b2brouter';
-  var d={provider:p,environment:document.getElementById('eiEnv').value,series:b2?mxV('eiB2Ser'):mxV('eiSer'),
-    issuer:{tax_number:mxV('eiTax'),name:mxV('eiIName'),tax_office:mxV('eiOff'),address:mxV('eiAddr'),district:mxV('eiDist'),city:mxV('eiCity')},
+  var ix=p==='invoicexpress',b2=p==='b2brouter',kl=p==='klirena';
+  if(kl&&document.getElementById('eiKlMode').value!=='standard')vat='0';
+  var d={provider:p,environment:document.getElementById('eiEnv').value,series:b2?mxV('eiB2Ser'):kl?mxV('eiKlSer'):mxV('eiSer'),
+    issuer:kl?{name:mxV('eiKlName'),address:mxV('eiKlAddr'),city:mxV('eiKlCity'),company_label:mxV('eiKlCL'),company_no:mxV('eiKlCN'),vat_no:mxV('eiKlVat'),pro_label:mxV('eiKlPL'),pro_no:mxV('eiKlPN'),iban:mxV('eiKlIban'),lang:document.getElementById('eiKlLang').value,vat_mode:document.getElementById('eiKlMode').value,mention:mxV('eiKlMen')}:{tax_number:mxV('eiTax'),name:mxV('eiIName'),tax_office:mxV('eiOff'),address:mxV('eiAddr'),district:mxV('eiDist'),city:mxV('eiCity')},
     doc_type:par?document.getElementById('eiDoc').value:'e_smm',company_id:ix?mxV('eiIxAcc'):b2?mxV('eiB2Acc'):mxV('eiCo'),client_id:mxV('eiCid'),
     client_secret:par?mxV('eiCs'):p==='nilvera'?mxV('eiKey'):ix?mxV('eiIxKey'):b2?mxV('eiB2Key'):'',username:mxV('eiUser'),password:par?document.getElementById('eiPw').value:'',
     vat_rate:vat===''?null:+vat,service_name:mxV('eiSvc'),account_id:stEi.account_id||null,enabled:p!=='manual'&&document.getElementById('eiOn').checked};
   var r=await db.rpc('save_einvoice_settings',{p:d});
-  if(!r.error){await db.rpc('set_einvoice_issue_mode',{p_mode:document.getElementById('eiMode').value});}
+  if(!r.error){await db.rpc('set_einvoice_issue_mode',{p_mode:document.getElementById('eiMode').value});EINV_PROV=p;}
   stMsg('eiMsg',!r.error);if(!r.error)stEinvLoad();
 }
 async function stEinvTest(){
   stMsg('eiMsg',true,mxTr('Testing…','Test ediliyor…'));
-  var r=await db.functions.invoke('einvoice',{body:{action:'test'}}),err=r.data&&r.data.error;
+  var r=await einvInvoke({action:'test'}),err=r.data&&r.data.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
+  if(!err&&r.data&&r.data.pdf){var bin=atob(r.data.pdf),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);window.open(URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),'_blank');}
   stMsg('eiMsg',!err,err?mxTr('Connection failed','Bağlantı kurulamadı')+': '+vfEinvErr(String(err)):mxTr('Connection OK','Bağlantı başarılı'));
 }
+
+// Klirena PDF invoice fields + country presets (labels, legal VAT note)
+function stKlP(){return {'33':{c:'SIRET',p:'RPPS',e:'Exonération de TVA, article 261-4-1° du CGI',f:'TVA non applicable, art. 293 B du CGI',r:'5,5 / 10 / 20'},
+  '32':{c:'N° BCE',p:'INAMI',e:'Exemption de TVA – article 44 du Code de la TVA',f:'Régime particulier de franchise des petites entreprises – TVA non applicable',r:'6 / 12 / 21'},
+  '49':{c:'Steuernummer',p:'LANR',e:'Umsatzsteuerfrei gemäß § 4 Nr. 14 UStG',f:'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',r:'7 / 19'},
+  '43':{c:'Steuernummer',p:'Arztnummer',e:'Umsatzsteuerfrei gemäß § 6 Abs. 1 Z 19 UStG',f:'Umsatzsteuerbefreit – Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG',r:'10 / 20'},
+  '39':{c:'C.F.',p:'Iscr. Albo',e:"Operazione esente IVA ai sensi dell'art. 10, n. 18, DPR 633/72",f:'Operazione in franchigia da IVA ai sensi dell’art. 1, commi 54-89, L. 190/2014',r:'10 / 22'}}[einvCountry()]||{c:'Company no.',p:'Licence no.',e:'VAT exempt – medical services',f:'VAT not applicable – small business exemption',r:'5 / 10 / 20'};}
+function stEinvKlHtml(iss){var P=stKlP(),c=einvCountry(),dl={'33':'fr','32':'fr','41':'fr','352':'fr','49':'de','43':'de','39':'it','7':'ru','55':'pt'}[c]||'en',lang=iss.lang||dl,mode=iss.vat_mode||'exempt';
+  return '<div id="eiKl" style="display:none"><h3>'+mxE(mxTr('Klirena PDF invoice','Klirena PDF fatura'))+'</h3><div class="hint">'+mxE(mxTr('No integration needed: Klirena creates a numbered PDF invoice with your logo from a payment. Once issued, its number and content are frozen; a cancelled invoice keeps its number.','Entegrasyon gerekmez: Klirena tahsilattan sıralı numaralı, logolu PDF fatura üretir. Kesilen faturanın numarası ve içeriği sabitlenir; iptal edilse de numara korunur.'))+'</div>'+
+    '<div class="st-grid">'+stField('eiKlName',mxTr('Issuer (name / company name)','Fatura kesen (ad / unvan)'),iss.name)+stField('eiKlAddr',mxTr('Address','Adres'),iss.address)+stField('eiKlCity',mxTr('Postcode and city','Posta kodu ve şehir'),iss.city)+
+    stField('eiKlCL',mxTr('Label','Etiket'),iss.company_label||P.c)+stField('eiKlCN',mxTr('Company / registration no.','Şirket / kayıt numarası'),iss.company_no)+stField('eiKlVat',mxTr('VAT number (if any)','KDV numarası (varsa)'),iss.vat_no)+
+    stField('eiKlPL',mxTr('Label','Etiket'),iss.pro_label||P.p)+stField('eiKlPN',mxTr('Professional registration no.','Mesleki sicil numarası'),iss.pro_no)+stField('eiKlIban','IBAN',iss.iban)+
+    '<div><label class="st-l">'+mxE(mxTr('VAT status','KDV durumu'))+'</label><select class="mi" id="eiKlMode" onchange="stKlPreset(true);stEinvVis()">'+[['exempt',mxTr('Exempt (therapeutic care)','Muaf (tedavi amaçlı hizmet)')],['franchise',mxTr('Small business exemption','Küçük işletme muafiyeti')],['standard',mxTr('VAT charged','KDV\'li')+' ('+P.r+')']].map(function(x){return '<option value="'+x[0]+'"'+(mode===x[0]?' selected':'')+'>'+mxE(x[1])+'</option>';}).join('')+'</select></div>'+
+    '<div><label class="st-l">'+mxE(mxTr('Invoice language','Fatura dili'))+'</label><select class="mi" id="eiKlLang">'+[['fr','Français'],['de','Deutsch'],['it','Italiano'],['es','Español'],['pt','Português'],['en','English'],['ru','Русский']].map(function(x){return '<option value="'+x[0]+'"'+(lang===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></div>'+
+    stField('eiKlSer',mxTr('Number prefix (e.g. F → F-2026-0001)','Numara ön eki (ör. F → F-2026-0001)'),iss.name!=null?stEi.series:'','F')+'</div>'+
+    stField('eiKlMen',mxTr('Legal note on the invoice','Faturadaki yasal not'),iss.mention!=null?iss.mention:(mode==='exempt'?P.e:mode==='franchise'?P.f:''))+
+    '<button class="bimp2" type="button" style="padding:5px 10px;font-size:12px;margin-top:6px" onclick="stKlPreset(true)">'+mxE(mxTr('Use the suggested note for your country','Ülkeniz için önerilen notu kullan'))+'</button>'+
+    '<div class="hint">'+mxE(mxTr('Check your VAT status and the legal note with your accountant. Purely aesthetic (non-therapeutic) procedures are subject to VAT in many countries. Your clinic logo is used on the invoice.','Muafiyet durumunu ve yasal notu muhasebecinizle doğrulayın. Estetik amaçlı (tedavi dışı) işlemler birçok ülkede KDV\'ye tabidir. Faturada klinik logonuz kullanılır.'))+'</div></div>';}
+function stKlPreset(force){var m=document.getElementById('eiKlMen'),mode=document.getElementById('eiKlMode');if(!m||!mode)return;if(!force&&m.value.trim())return;var P=stKlP();m.value=mode.value==='exempt'?P.e:mode.value==='franchise'?P.f:'';}
 
 // ---- e-Nabız ----
 async function stEnabizLoad(){
@@ -5087,7 +5114,8 @@ var REL_ITEMS=[
  ['assistant','Ana ekran › Kısayollar › Klirena Asistan (uygulama + panel): öneri sorularına veriye dayalı kısa yanıt; düğmeler doğru ekranı açıyor; ÜTS “Yeniden gönder” onay istiyor; yanıtlarda hasta yalnızca baş harfle; yönetici olmayan kullanıcı muhasebe sorusunda “yetkiniz yok” alıyor; ücretsiz planda kilit → abonelik ekranı; sayaç (kullanılan/kota) artıyor','1.2.14'],
  ['ages','İstatistik › Yaş dağılımı (uygulama + panel): “Dönemde gelenler” / “Tüm hastalar” geçişi; 7 yaş aralığı, sayı ve %; ortalama yaş ve doğum tarihi olmayan sayısı; dönem değişince güncelleniyor','1.2.14'],
  ['trkset','Uygulama › Ayarlar › ÜTS / İTS (yalnız Türkiye): durum doğru; yönetici ÜTS/İTS aç-kapat yapabiliyor, kurulmamışsa anahtar pasif ve “panelden girin” yazıyor; Test→Canlı onay soruyor; “Bildirimler” hatalı/bekleyen listesini açıyor; yönetici olmayanda değiştirilemiyor','1.2.14'],
- ['review','Puan isteme: 7 günden eski kurulumda kolaj/karşılaştırmayı 3 kez kaydet veya paylaş → mağaza puan penceresi çıkıyor (Play dahili testte görünür; iOS TestFlight’ta Apple göstermez – yalnız akışın bozulmadığını kontrol et)','1.2.15']
+ ['review','Puan isteme: 7 günden eski kurulumda kolaj/karşılaştırmayı 3 kez kaydet veya paylaş → mağaza puan penceresi çıkıyor (Play dahili testte görünür; iOS TestFlight’ta Apple göstermez – yalnız akışın bozulmadığını kontrol et)','1.2.15'],
+ ['klinv','Klirena PDF fatura (TR/PT/ES dışı ülke, ör. test klinik telefon ülkesi +32): Ayarlar › e-Fatura’da “Klirena PDF fatura” seçiliyor, ülke etiketleri ve yasal not geliyor; Test → örnek PDF (EXEMPLE) açılıyor; ödeme → Gönder → F-YYYY-0001 numaralı PDF (logo, alıcı, satırlar, not); ikinci fatura numarası +1; iptal → PDF’te ANNULÉE, numara korunuyor (uygulama + panel). TR klinikte e-SMM akışı değişmemiş','1.2.15']
 ];
 // items with a 3rd field count only from that version on (older rounds keep their own list)
 function relVer(v){return String(v||'').split('.').map(function(n){return ('000'+(parseInt(n,10)||0)).slice(-3);}).join('.');}
@@ -5655,7 +5683,7 @@ function vfEinvHtml(d){
     var open=!st||st==='error'||st==='deferred'||st==='cancelled';if(!st&&no)open=false;
     var b='',btn='class="bimp2" style="padding:5px 10px;font-size:12px"';
     if(st==='issued'&&auto)b+='<button '+btn+' onclick="event.stopPropagation();vfEinv(\'pdf\',\''+p.id+'\')">PDF</button>';
-    if(st==='issued'&&auto&&(ei.provider==='isnet'||ei.provider==='invoicexpress'))b+='<button '+btn.replace('style="','style="color:#E05555;border-color:rgba(224,85,85,.5);')+' onclick="event.stopPropagation();vfCancel(\''+p.id+'\',\''+mxE(no)+'\')">'+mxE(mxTr('Cancel','İptal et'))+'</button>';
+    if(st==='issued'&&auto&&(ei.provider==='isnet'||ei.provider==='invoicexpress'||ei.provider==='klirena'))b+='<button '+btn.replace('style="','style="color:#E05555;border-color:rgba(224,85,85,.5);')+' onclick="event.stopPropagation();vfCancel(\''+p.id+'\',\''+mxE(no)+'\')">'+mxE(mxTr('Cancel','İptal et'))+'</button>';
     if((open||st==='pending')&&auto)b+='<button '+btn.replace('style="','style="background:#B89A6A;color:#1C1929;border-color:#B89A6A;')+' onclick="event.stopPropagation();vfEinv(\'issue\',\''+p.id+'\')">'+mxE(mxTr('Send','Gönder'))+'</button>';
     if(open&&st!=='deferred')b+='<button '+btn+' onclick="event.stopPropagation();vfMark(\''+p.id+'\',\'deferred\')">'+mxE(mxTr("I'll issue it later",'Sonra keseceğim'))+'</button>';
     if(open)b+='<button '+btn+' onclick="event.stopPropagation();vfMark(\''+p.id+'\',\'external\')">'+mxE(mxTr('Issued elsewhere','Başka yerden kesildi'))+'</button>';
@@ -5671,10 +5699,10 @@ function vfProfitHtml(d,amount){
   return '<div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba('+col+',0.08);display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-size:12px;color:rgba(245,241,235,0.6)">'+mxE(mxTr('Product cost','Ürün maliyeti'))+' '+vfMoney(cost)+'</div><div style="font-size:14px;font-weight:800;color:rgb('+col+')">'+mxE(mxTr('Profit','Kâr'))+' '+vfMoney(pr)+' <span style="font-size:12px">· %'+pct+'</span></div>'+
     (c.missing?'<div style="font-size:11.5px;color:#D4963A">'+mxE(mxTr('Some lots have no cost entered','Bazı lotların maliyeti girilmemiş'))+'</div>':'')+'</div><span style="font-size:10.5px;color:rgba(245,241,235,0.5)">'+mxE(mxTr('admins only','yalnız yöneticiler'))+'</span></div>';
 }
-function vfEinvErr(e){if(/oluşturulmadığı/.test(e))return mxTr("The receipt is still being prepared at İşNet (not signed yet). Try again in a few minutes.","Makbuz İşNet'te henüz hazırlanıyor (imzalanmadı). Birkaç dakika sonra tekrar deneyin.");return {not_configured:mxTr('Set up e-SMM first (Accounts › e-SMM).','Önce e-SMM ayarlarını yapın (Muhasebe › e-SMM).'),vat_rate_missing:mxTr('VAT rate is not selected.','KDV oranı seçilmedi.'),auth_failed:mxTr('Provider login failed: check the credentials.','Sağlayıcı girişi başarısız: bilgileri kontrol edin.'),forbidden:mxTr('Only admins can do this.','Bunu yalnızca yöneticiler yapabilir.')}[e]||e;}
+function vfEinvErr(e){if(/oluşturulmadığı/.test(e))return mxTr("The receipt is still being prepared at İşNet (not signed yet). Try again in a few minutes.","Makbuz İşNet'te henüz hazırlanıyor (imzalanmadı). Birkaç dakika sonra tekrar deneyin.");return {not_configured:mxTr('Set up e-SMM first (Accounts › e-SMM).','Önce e-SMM ayarlarını yapın (Muhasebe › e-SMM).'),vat_rate_missing:mxTr('VAT rate is not selected.','KDV oranı seçilmedi.'),auth_failed:mxTr('Provider login failed: check the credentials.','Sağlayıcı girişi başarısız: bilgileri kontrol edin.'),forbidden:mxTr('Only admins can do this.','Bunu yalnızca yöneticiler yapabilir.'),issuer_incomplete:mxTr('Invoice details are incomplete: enter the issuer name, address and registration number.','Fatura bilgileri eksik: ad/unvan, adres ve kayıt numarasını girin.')}[e]||e;}
 async function vfEinv(action,entryId){
   if(action==='pdf'){await einvPdfOpen(entryId);return;}
-  var r=await db.functions.invoke('einvoice',{body:{action:action,entry_id:entryId}});
+  var r=await einvInvoke({action:action,entry_id:entryId});
   var d=r.data,err=d&&d.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
   if(err){alert(mxTr('e-Document failed','e-Belge kesilemedi')+': '+vfEinvErr(String(err)));}
@@ -5682,11 +5710,12 @@ async function vfEinv(action,entryId){
   if(selVid)vfLoad(selVid);
 }
 async function vfCancel(entryId,no){
-  var why=prompt('e-SMM '+no+'\n'+mxTr('Cancel this receipt? This cannot be undone. Reason:','Bu makbuz iptal edilsin mi? Geri alınamaz. İptal sebebi:'),mxTr('Incorrect receipt','Hatalı düzenlendi'));
+  var tr=einvCountry()==='90';
+  var why=prompt((tr?'e-SMM ':mxTr('Invoice','Fatura')+' ')+no+'\n'+(tr?mxTr('Cancel this receipt? This cannot be undone. Reason:','Bu makbuz iptal edilsin mi? Geri alınamaz. İptal sebebi:'):mxTr('Cancel this invoice? Its number is kept and the PDF shows CANCELLED. Reason:','Fatura iptal edilsin mi? Numarası korunur, PDF\'te İPTAL yazar. İptal sebebi:')),tr?mxTr('Incorrect receipt','Hatalı düzenlendi'):mxTr('Incorrect invoice','Hatalı fatura'));
   if(why===null)return;why=why.trim();if(!why){alert(mxTr('Enter a reason.','İptal sebebi girin.'));return;}
-  var r=await db.functions.invoke('einvoice',{body:{action:'cancel',entry_id:entryId,reason:why}}),d=r.data,err=d&&d.error;
+  var r=await einvInvoke({action:'cancel',entry_id:entryId,reason:why}),d=r.data,err=d&&d.error;
   if(r.error&&!err){try{var j=await r.error.context.json();err=j&&j.error;}catch(_){err=r.error.message;}}
-  alert(err?mxTr('Could not cancel','İptal edilemedi')+': '+vfEinvErr(String(err)):mxTr('e-SMM cancelled. You can issue a corrected one with Send.','e-SMM iptal edildi. Düzeltilmiş makbuzu Gönder ile kesebilirsiniz.'));
+  alert(err?mxTr('Could not cancel','İptal edilemedi')+': '+vfEinvErr(String(err)):tr?mxTr('e-SMM cancelled. You can issue a corrected one with Send.','e-SMM iptal edildi. Düzeltilmiş makbuzu Gönder ile kesebilirsiniz.'):mxTr('Invoice cancelled. You can issue a new one with Send.','Fatura iptal edildi. Yenisini Gönder ile kesebilirsiniz.'));
   if(selVid)vfLoad(selVid);
 }
 async function vfMark(entryId,status){

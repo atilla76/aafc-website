@@ -5115,6 +5115,7 @@ var REL_ITEMS=[
  ['ages','İstatistik › Yaş dağılımı (uygulama + panel): “Dönemde gelenler” / “Tüm hastalar” geçişi; 7 yaş aralığı, sayı ve %; ortalama yaş ve doğum tarihi olmayan sayısı; dönem değişince güncelleniyor','1.2.14'],
  ['trkset','Uygulama › Ayarlar › ÜTS / İTS (yalnız Türkiye): durum doğru; yönetici ÜTS/İTS aç-kapat yapabiliyor, kurulmamışsa anahtar pasif ve “panelden girin” yazıyor; Test→Canlı onay soruyor; “Bildirimler” hatalı/bekleyen listesini açıyor; yönetici olmayanda değiştirilemiyor','1.2.14'],
  ['review','Puan isteme: 7 günden eski kurulumda kolaj/karşılaştırmayı 3 kez kaydet veya paylaş → mağaza puan penceresi çıkıyor (Play dahili testte görünür; iOS TestFlight’ta Apple göstermez – yalnız akışın bozulmadığını kontrol et)','1.2.15'],
+ ['prodcat','Ortak ürün kataloğu: kendi kliniğinde barkodu tanımlı bir kutuyu (ör. botoks) başka bir test kliniğinde okut → ürün seçme penceresinin üstünde “Klirena önerisi” (ad, ml/ünite, kutu boyutu) → Ürünü ekle → ürün oluşuyor ve okutma devam ediyor; tek klinikte tanımlı (kendi kliniğin dışı) barkod öneri olarak gelmiyor (uygulama: Stok › Okut ve ziyarette ürün okut; panel: ziyarette karekod okut)','1.2.16'],
  ['klinv','Klirena PDF fatura (TR/PT/ES dışı ülke, ör. test klinik telefon ülkesi +32): Ayarlar › e-Fatura’da “Klirena PDF fatura” seçiliyor, ülke etiketleri ve yasal not geliyor; Test → örnek PDF (EXEMPLE) açılıyor; ödeme → Gönder → F-YYYY-0001 numaralı PDF (logo, alıcı, satırlar, not); ikinci fatura numarası +1; iptal → PDF’te ANNULÉE, numara korunuyor (uygulama + panel). TR klinikte e-SMM akışı değişmemiş','1.2.15']
 ];
 // items with a 3rd field count only from that version on (older rounds keep their own list)
@@ -5825,7 +5826,9 @@ async function puScanGo(){
   if(!d.raw){return;}
   var prods=puProducts||await puLoadProducts();
   var p=d.gtin?prods.find(function(x){return x.gtin===d.gtin||x.ref_code===d.gtin;}):null;
-  puCur={d:d,p:p,used:null,lot:null};
+  puCur={d:d,p:p,used:null,lot:null,sug:null};
+  // shared Klirena catalogue: what other clinics linked this barcode to (only trusted entries come back)
+  if(!p&&d.gtin){var sg=await db.rpc('product_catalog_lookup',{p_gtin:d.gtin});puCur.sug=sg.data||null;}
   if(d.serial){var u=await db.rpc('serial_used',{p_serial:d.serial});puCur.used=u.data||null;}
   puScanSheet();
 }
@@ -5833,7 +5836,13 @@ async function puScanSheet(){
   var c=puCur,d=c.d,p=c.p,prods=puProducts||[];
   var rows='<div class="ibox" style="margin-bottom:8px">'+(d.lot?'<div class="ir"><span class="il">Lot</span><span class="iv">'+mxE(d.lot)+'</span></div>':'')+(d.serial?'<div class="ir"><span class="il">'+mxE(mxTr('Serial no','Seri no'))+'</span><span class="iv">'+mxE(d.serial)+'</span></div>':'')+(d.expiry?'<div class="ir"><span class="il">'+mxE(mxTr('Expiry','SKT'))+'</span><span class="iv">'+mxDate(d.expiry)+'</span></div>':'')+'</div>';
   var sel='<label style="font-size:12px;color:rgba(245,241,235,0.6)">'+mxE(mxTr('Product','Ürün'))+'</label><select class="mi" id="puProd" onchange="puPick(this.value)"><option value="">—</option>'+prods.map(function(x){return '<option value="'+x.id+'"'+(p&&p.id===x.id?' selected':'')+'>'+mxE(x.name)+'</option>';}).join('')+'</select>';
-  var b=rows+sel;
+  var b=rows;
+  if(!p&&c.sug){var sg=c.sug,pk0=sg.pack_size!=null?Number(sg.pack_size):null;
+    b+='<div style="margin:0 0 10px;padding:12px;border-radius:12px;background:rgba(184,154,106,.10);border:1px solid rgba(184,154,106,.45)"><div style="font-size:12px;font-weight:700;color:#B89A6A">✦ '+mxE(mxTr('Klirena suggestion','Klirena önerisi'))+'</div>'+
+      '<div style="font-size:15px;font-weight:700;color:#F5F1EB;margin-top:4px">'+mxE(sg.name)+'</div><div style="font-size:12.5px;color:rgba(245,241,235,.6)">'+mxE((pk0!=null?pk0+' ':'')+(sg.unit==='ml'?'ml':mxTr('units','ünite')))+'</div>'+
+      '<div style="font-size:11.5px;color:rgba(245,241,235,.5);margin:4px 0 8px">'+mxE(mxTr('Other Klirena clinics have this barcode set up as this product. Check it against the box before adding; you can rename it later.','Bu barkod diğer Klirena kliniklerinde bu ürün olarak tanımlı. Eklemeden önce kutuyla karşılaştırın; adını sonra değiştirebilirsiniz.'))+'</div>'+
+      '<button type="button" class="bsave" style="padding:6px 12px;font-size:13px" onclick="puCatAdd()">+ '+mxE(mxTr('Add product','Ürünü ekle'))+'</button></div>';}
+  b+=sel;
   if(p){
     var split=p.unit!=='ml',mq=puMapQty(p.id),pk=p.pack_size?Number(p.pack_size):null,bu=c.used?Number(c.used.used||0):0,left=(c.used&&pk)?Math.max(0,pk-bu):null,lim=left!=null?left:pk;
     var rem=null;try{rem=parseFloat(localStorage.getItem('pu_qty_'+p.id));}catch(e){}
@@ -5853,6 +5862,12 @@ async function puScanSheet(){
   }
   b+='<div id="puErr" style="color:#E05555;font-size:12.5px;margin-top:6px"></div>';
   mxOpen(p?p.name:mxTr('Which product is this code?','Bu barkod hangi ürün?'),b,[{label:mxTr('Cancel','İptal'),cls:'bcancel',fn:mxClose},{label:mxTr('Deduct for patient','Hastaya düş'),cls:'bsave',fn:function(){puScanSave(false);}},{label:mxTr('Next','Sıradaki'),cls:'bcancel',fn:function(){puScanSave(true);}}]);
+}
+async function puCatAdd(){
+  var c=puCur,sg=c&&c.sug;if(!sg||!c.d.gtin)return;
+  var r=await db.from('clinic_products').insert({clinic_id:cid,name:sg.name,kind:sg.kind||'both',unit:sg.unit||'unit',pack_size:sg.pack_size,vial_size:sg.vial_size,track_system:sg.track_system,gtin:c.d.gtin,color:'#C9A96E'}).select().single();
+  if(r.error){var e=document.getElementById('puErr');if(e)e.textContent=mxTr('Something went wrong. Please try again.','Bir sorun oluştu. Tekrar deneyin.');return;}
+  await puLoadProducts();c.p=r.data;c.sug=null;c.lots=null;puScanSheet();
 }
 function puPick(id){puCur.p=(puProducts||[]).find(function(x){return x.id===id;})||null;puCur.lots=null;puScanSheet();}
 async function puScanSave(next){

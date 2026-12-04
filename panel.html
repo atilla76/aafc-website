@@ -2037,7 +2037,7 @@ var apForms={};
 async function apIntake(items){
   var ids=items.map(function(a){return a.appointment_id;}).filter(Boolean),pids=items.map(function(a){return a.patient_id;}).filter(Boolean);
   if(!ids.length)return;
-  var cols='id,appointment_id,patient_id,status,answers,flags,completed_at,reviewed_at,created_at';
+  var cols='id,appointment_id,patient_id,auto_linked,status,answers,flags,completed_at,reviewed_at,created_at';
   var r1=await db.from('patient_intake_forms').select(cols).in('appointment_id',ids).is('deleted_at',null);
   var r2=pids.length?await db.from('patient_intake_forms').select(cols).in('patient_id',pids).is('deleted_at',null).order('created_at',{ascending:false}):{data:[]};
   var A=r1.data||[],P=r2.data||[];
@@ -3583,7 +3583,7 @@ async function csLoad(pid){
 }
 async function inLoad(pid){
   var box=document.getElementById('pIntake');box.innerHTML='<div class="hint" style="margin:0">…</div>';
-  var r=await db.from('patient_intake_forms').select('id,token,status,answers,flags,created_at,expires_at,completed_at,reviewed_at').eq('patient_id',pid).is('deleted_at',null).order('created_at',{ascending:false}).limit(10);
+  var r=await db.from('patient_intake_forms').select('id,patient_id,auto_linked,token,status,answers,flags,created_at,expires_at,completed_at,reviewed_at').eq('patient_id',pid).is('deleted_at',null).order('created_at',{ascending:false}).limit(10);
   var v=await db.from('visits').select('visit_date').eq('patient_id',pid).eq('visit_type','Visit').is('deleted_at',null).order('visit_date',{ascending:false}).limit(1);
   if(selPid!==pid)return;
   inLastProc=(v.data&&v.data[0])?v.data[0].visit_date:null;
@@ -3633,7 +3633,7 @@ async function inCopy(){
   var m=document.getElementById('inMsg');if(m){m.textContent=mxTr('Copied','Kopyalandı');m.style.color='#3AB06A';}
 }
 async function hmOpenForm(id){
-  var r=await db.from('patient_intake_forms').select('id,patient_id,patient_name,status,answers,flags,completed_at,reviewed_at,created_at').eq('id',id).maybeSingle();
+  var r=await db.from('patient_intake_forms').select('id,patient_id,auto_linked,patient_name,status,answers,flags,completed_at,reviewed_at,created_at').eq('id',id).maybeSingle();
   if(!r.data){hmGoAppts();return;}
   inForms=inForms.filter(function(x){return x.id!==id;});inForms.push(r.data);inView(id);
 }
@@ -3658,6 +3658,14 @@ async function inLinkTo(id,pid){
   if(r.error){alert(r.error.message);return;}
   mxClose();goPatient(pid);
 }
+// wrong patient: detach the form; it then shows "Link to patient" / "Save as patient" again
+async function inUnlink(id){
+  if(!confirm(mxTr('Remove this form from the patient? You can then link it to the right patient or save it as a new patient.','Form bu hastadan ayrılsın mı? Sonra doğru hastaya bağlayabilir veya yeni hasta olarak kaydedebilirsiniz.')))return;
+  var r=await db.from('patient_intake_forms').update({patient_id:null,auto_linked:false}).eq('id',id);
+  if(r.error){alert(r.error.message);return;}
+  var f=inForms.find(function(x){return x.id===id;});if(f){f.patient_id=null;f.auto_linked=false;}
+  inView(id);if(typeof selPid!=='undefined'&&selPid&&document.getElementById('pIntake'))inLoad(selPid);
+}
 function inView(id){
   var f=inForms.find(function(x){return x.id===id;});if(!f)return;
   var a=f.answers||{};
@@ -3673,7 +3681,11 @@ function inView(id){
   if(!f.patient_id&&f.id){
     btns.push({label:mxTr('Link to patient','Mevcut hastaya bağla'),cls:'bedit',fn:function(){inLinkPatient(f.id);}});
     btns.push({label:mxTr('Save as patient','Hasta olarak kaydet'),cls:'bsave',fn:function(){inSaveAsPatient(f.id);}});
-  } else if(f.patient_id){btns.push({label:mxTr('Open patient','Hasta dosyasını aç'),cls:'bsave',fn:function(){mxClose();goPatient(f.patient_id);}});}
+  } else if(f.patient_id){
+    if(f.auto_linked)h='<div class="hint" style="margin:0 0 8px">🔗 '+mxE(mxTr('Linked automatically (same phone and first name).','Otomatik bağlandı (aynı telefon ve ad).'))+'</div>'+h;
+    btns.push({label:mxTr('Remove link','Bağlantıyı kaldır'),cls:'bcancel',fn:function(){inUnlink(f.id);}});
+    if(typeof selPid==='undefined'||selPid!==f.patient_id)btns.push({label:mxTr('Open patient','Hasta dosyasını aç'),cls:'bsave',fn:function(){mxClose();goPatient(f.patient_id);}});
+  }
   mxOpen(mxTr('Health form','Ön bilgi formu'),h,btns);
   if(!f.reviewed_at){db.from('patient_intake_forms').update({reviewed_at:new Date().toISOString()}).eq('id',f.id).then(function(){f.reviewed_at=new Date().toISOString();});}
 }
@@ -5115,6 +5127,7 @@ var REL_ITEMS=[
  ['ages','İstatistik › Yaş dağılımı (uygulama + panel): “Dönemde gelenler” / “Tüm hastalar” geçişi; 7 yaş aralığı, sayı ve %; ortalama yaş ve doğum tarihi olmayan sayısı; dönem değişince güncelleniyor','1.2.14'],
  ['trkset','Uygulama › Ayarlar › ÜTS / İTS (yalnız Türkiye): durum doğru; yönetici ÜTS/İTS aç-kapat yapabiliyor, kurulmamışsa anahtar pasif ve “panelden girin” yazıyor; Test→Canlı onay soruyor; “Bildirimler” hatalı/bekleyen listesini açıyor; yönetici olmayanda değiştirilemiyor','1.2.14'],
  ['review','Puan isteme: 7 günden eski kurulumda kolaj/karşılaştırmayı 3 kez kaydet veya paylaş → mağaza puan penceresi çıkıyor (Play dahili testte görünür; iOS TestFlight’ta Apple göstermez – yalnız akışın bozulmadığını kontrol et)','1.2.15'],
+ ['intakelink','Ön bilgi formu otomatik bağlama: hastası/randevusu olmayan form linki açılınca telefon soruluyor; aynı telefon ve adla kayıtlı tek hasta varsa form ona bağlanıyor (“Otomatik bağlandı”); hasta sonradan kaydedilince de bağlanıyor; bağlı formda “Bağlantıyı kaldır” → form tekrar “Hastaya bağla / Hasta olarak kaydet” gösteriyor (uygulama + panel)','1.2.16'],
  ['prodcat','Ortak ürün kataloğu: kendi kliniğinde barkodu tanımlı bir kutuyu (ör. botoks) başka bir test kliniğinde okut → ürün seçme penceresinin üstünde “Klirena önerisi” (ad, ml/ünite, kutu boyutu) → Ürünü ekle → ürün oluşuyor ve okutma devam ediyor; tek klinikte tanımlı (kendi kliniğin dışı) barkod öneri olarak gelmiyor (uygulama: Stok › Okut ve ziyarette ürün okut; panel: ziyarette karekod okut)','1.2.16'],
  ['klinv','Klirena PDF fatura (TR/PT/ES dışı ülke, ör. test klinik telefon ülkesi +32): Ayarlar › e-Fatura’da “Klirena PDF fatura” seçiliyor, ülke etiketleri ve yasal not geliyor; Test → örnek PDF (EXEMPLE) açılıyor; ödeme → Gönder → F-YYYY-0001 numaralı PDF (logo, alıcı, satırlar, not); ikinci fatura numarası +1; iptal → PDF’te ANNULÉE, numara korunuyor (uygulama + panel). TR klinikte e-SMM akışı değişmemiş','1.2.15']
 ];

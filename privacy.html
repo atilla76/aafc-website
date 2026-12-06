@@ -55,7 +55,7 @@
 <div class="container lang-block" lang="tr" data-lang="tr" hidden>
 <p class="disclaimer">Bu çeviri kolaylık amacıyla sunulmuştur. Çelişki halinde İngilizce metin geçerlidir.</p>
 <h1>Gizlilik Politikası</h1>
-    <p class="updated">Son güncelleme: Kasım 2026</p>
+    <p class="updated">Son güncelleme: Aralık 2026</p>
 
     <p>Klirena, merkezi Akhisar, Manisa, Türkiye'de bulunan bir Türk limited şirketi olan <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> ("EDECA", "biz", "bize" veya "bizim") tarafından işletilmektedir. Hizmet, Dr. Atilla Cengiz (kurucu ve tıbbi direktör) tarafından temsil edilmekte ve klinik açıdan denetlenmektedir. İşbu gizlilik politikası, Klirena mobil uygulaması, Klirena web paneli ve Hizmetin hastalara yönelik sayfaları (çevrimiçi randevu, bekleme listesi, ziyaret öncesi sağlık formları, randevu onayı, fotoğraf paylaşımı ve hasta portalı) aracılığıyla işlenen kişisel verileri nasıl topladığımızı, kullandığımızı, sakladığımızı ve koruduğumuzu açıklamaktadır.</p>
 
@@ -164,7 +164,7 @@
     <h2>5. Verilerin Saklanması, Güvenliği ve Yurt Dışına Aktarımı</h2>
 
     <h3>5.1 Saklama</h3>
-    <p>Tüm veriler Supabase altyapısında (ağırlıklı olarak Avrupa'da bulunan AWS sunucuları) saklanır. Veriler hem depolama sırasında (AES-256) hem de iletim sırasında (TLS 1.3) şifrelenir.</p>
+    <p>6 Aralık 2026'dan itibaren tüm veriler, Huawei Cloud Türkiye-İstanbul bölgesinde Klirena'ya ayrılmış bir bulut sunucuda saklanır. Disk, anahtarı yalnızca EDECA'da bulunan LUKS2 ile şifrelidir; barındırma sağlayıcısı saklanan verileri okuyamaz. İmzalı onam formları ayrıca tek tek şifrelenir (AES-256-GCM) ve ikinci kopyası ayrı bir depolama alanında tutulur. Günlük yedekler şifrelidir, anahtarı çevrimdışı saklanır. Tüm bağlantılar TLS ile şifrelidir. Önceki altyapı (Supabase, AWS İrlanda) en geç 31 Aralık 2026'da silinene kadar salt okunur tutulur.</p>
 
     <h3>5.2 Güvenlik Tedbirleri</h3>
     <ul>
@@ -185,10 +185,11 @@
     <p>Hastalar bu bağlantıları başkalarına iletmemelidir. Bir bağlantının başka bir kişiyle paylaşılmış olabileceği durumda hasta, kliniğinden bağlantının iptal edilmesini talep edebilir.</p>
 
     <h3>5.4 Yurt Dışına Aktarım</h3>
-    <p>Veriler, altyapı sağlayıcılarımız tarafından işlendiği sırada Türkiye veya Avrupa Ekonomik Alanı dışına aktarılabilir. Yeterli güvencelerin sağlanmasını aşağıdaki yollarla temin ederiz:</p>
+    <p>Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deki klinikler için EDECA'nın Türkiye'de yaptığı işleme uluslararası aktarım sayılır. Bu aktarım, Veri İşleme Sözleşmemiz (DPA) ve Avrupa Komisyonu'nun Standart Sözleşme Hükümleri (2021/914 sayılı karar, Modül 2) ile güvence altına alınır: <a href="dpa.html">klirena.com/dpa</a>. 9. bölümdeki sağlayıcılara yapılan ileri aktarımlar yalnızca, Standart Sözleşme Hükümlerini veya AB–ABD Veri Gizliliği Çerçevesini içeren veri işleme şartları kapsamında yapılır.</p>
     <ul>
-      <li>Supabase ve diğer altyapı sağlayıcılarımızla akdedilen Standart Sözleşme Hükümleri (SCC)</li>
-      <li>Verilerin iletim ve depolama sırasında şifrelenmesi</li>
+      <li>Hasta kayıtları ve fotoğraflar yalnızca Türkiye'de saklanır</li>
+      <li>Türkiye dışındaki sağlayıcılar yalnızca işlevleri için gereken asgari veriyi alır (9. bölüm)</li>
+      <li>İletim ve depolama sırasında şifreleme</li>
     </ul>
 
     <h2>6. Verilerin Saklanma Süresi</h2>
@@ -225,14 +226,20 @@
     <p>Hasta verilerinin silinmesine ilişkin talepler, sorumlu Klinik Kullanıcısına yöneltilmelidir. EDECA, bu tür taleplerin yerine getirilmesinde Klinik Kullanıcılarına destek olur. Bu husus, bir hastanın çevrimiçi randevu sayfası, sağlık formu veya hasta portalı aracılığıyla girdiği veriler için de geçerlidir.</p>
 
     <h2>9. Üçüncü Taraf Hizmetleri</h2>
-    <p>Hizmetimizi destekleyen aşağıdaki veri işleyenleri kullanmaktayız:</p>
+    <p>Hizmeti sunmak için aşağıdaki veri işleyenleri (alt işleyenleri) kullanmaktayız:</p>
     <ul>
-      <li><strong>Supabase</strong> (Veritabanı, depolama, kimlik doğrulama) - AWS AB / ABD - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (İşlemsel e-posta gönderimi) - AB / ABD - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (Şifreli yedekler ve imzalı onam belgeleri için R2 nesne depolama) - küresel - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Sunucu barındırma, nesne depolama ve yedekler; tüm veriler, anahtarları yalnızca EDECA'da olan şifreleme ile) - Türkiye (İstanbul); sözleşme tarafı: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (Hizmet e-postaları: giriş kodları, onam linkleri) - ABD - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Klinik cihazlarına anlık bildirim; cihaz kimliği ve genel bir metin, hasta verisi içermez) - ABD - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Çevrimiçi randevu sayfasının bot koruması; IP adresi ve tarayıcıya ait teknik veriler. Cloudflare bu sinyalleri Turnstile'ı geliştirmek için bağımsız veri sorumlusu olarak da kullanır) - ABD / küresel - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Klirena Asistan: yalnızca ücretli planlarda, kullanıcı soru sorduğunda; soru metni ve sorunun yanıtı için gereken asgari veri – hasta adı yerine baş harf; TC, telefon, fotoğraf, muayene notu gönderilmez; model eğitiminde kullanılmaz) - ABD - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (Çevrimiçi randevu ve hasta sayfaları dahil klirena.com web sitesinin barındırılması; IP adresleri gibi teknik istek verilerini alır) - ABD - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub gizlilik bildirimi</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, Messenger ve Instagram mesajlaşma API'leri; yalnızca klinik bu kanalları bağladığında) - İrlanda / ABD - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Klinik aboneliğinin yönetimi; hasta verisi içermez) - ABD - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Önceki altyapı; en geç 31 Aralık 2026'da silinene kadar salt okunur) - AB (İrlanda) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Bağımsız veri sorumlusu (veri işleyen değildir):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (klirena.com web sitesi dosyalarının barındırılması. GitHub, ziyaretçilerin IP adreslerini kendi güvenliği için bağımsız veri sorumlusu olarak kaydeder. Hastaların girdiği veriler doğrudan Türkiye'deki Klirena sunucusuna gönderilir) - ABD - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub gizlilik bildirimi</a></li>
     </ul>
     <p>Bu veri işleyenler, verilerinizi korumak ve yalnızca tarafımızca talimat verilen amaçlarla kullanmakla sözleşmesel olarak yükümlüdür.</p>
     <p>Bir Klinik Kullanıcısı bir hastaya WhatsApp veya SMS aracılığıyla mesaj gönderdiğinde, mesaj Klinik Kullanıcısının kendi cihazından ve hesabından gönderilir; söz konusu iletişim, ilgili mesajlaşma sağlayıcısının kullanım koşullarına ve gizlilik politikasına tabidir.</p>
@@ -265,7 +272,7 @@
 </div>
 <div class="container lang-block" lang="en" data-lang="en">
 <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 2026</p>
+    <p class="updated">Last updated: December 2026</p>
 
     <p>Klirena is operated by <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> ("EDECA", "we", "us", or "our"), a Turkish limited company based in Akhisar, Manisa, Türkiye. The Service is represented and clinically supervised by Atilla Cengiz, MD (founder and medical director). This privacy policy explains how we collect, use, store, and protect personal data processed through the Klirena mobile application, the Klirena web panel, and the patient-facing pages of the Service (online booking, waiting list, pre-visit health forms, appointment confirmation, photo sharing and the patient portal).</p>
 
@@ -374,7 +381,7 @@
     <h2>5. Data Storage, Security, and International Transfers</h2>
 
     <h3>5.1 Storage</h3>
-    <p>All data is stored on Supabase infrastructure (AWS servers, primarily in Europe). Data is encrypted at rest (AES-256) and in transit (TLS 1.3).</p>
+    <p>Since 6 December 2026, all data is stored on a cloud server reserved for Klirena in the Huawei Cloud Türkiye-Istanbul region. The disk is encrypted (LUKS2) with a key held only by EDECA, so the hosting provider cannot read the stored data. Signed consent forms are also encrypted one by one (AES-256-GCM) and a second copy is kept in a separate storage space. Daily backups are encrypted and their key is kept offline. All connections use TLS. The previous infrastructure (Supabase, AWS Ireland) is kept read-only until it is deleted, by 31 December 2026 at the latest.</p>
 
     <h3>5.2 Security Measures</h3>
     <ul>
@@ -395,10 +402,11 @@
     <p>Patients should not forward these links. If a link may have been shared with someone else, the patient can ask their clinic to revoke it.</p>
 
     <h3>5.4 International Transfers</h3>
-    <p>Data may be transferred outside of Türkiye or the European Economic Area when processed by our infrastructure providers. We ensure adequate safeguards through:</p>
+    <p>For clinics in the European Economic Area, the United Kingdom or Switzerland, processing by EDECA in Türkiye is an international transfer. It is covered by our Data Processing Agreement (DPA) and the European Commission's Standard Contractual Clauses (Decision 2021/914, Module 2), available at <a href="dpa.html">klirena.com/dpa</a>. Onward transfers to the providers listed in section 9 take place only under their data processing terms, which include Standard Contractual Clauses or the EU–US Data Privacy Framework.</p>
     <ul>
-      <li>Standard Contractual Clauses (SCCs) with Supabase and our other infrastructure providers</li>
-      <li>Encryption of data in transit and at rest</li>
+      <li>Patient records and photos are stored only in Türkiye</li>
+      <li>Providers outside Türkiye receive only the minimum data needed for their function (section 9)</li>
+      <li>Encryption in transit and at rest</li>
     </ul>
 
     <h2>6. Data Retention</h2>
@@ -435,14 +443,20 @@
     <p>Patient data deletion requests should be directed to the responsible Clinic User. EDECA will support Clinic Users in fulfilling such requests. This also applies to data a patient entered through an online booking page, health form or patient portal.</p>
 
     <h2>9. Third-Party Services</h2>
-    <p>We use the following processors who support our service:</p>
+    <p>We use the following processors (sub-processors) to provide the service:</p>
     <ul>
-      <li><strong>Supabase</strong> (Database, storage, authentication) - AWS EU / USA - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (Transactional email delivery) - EU / USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (R2 object storage for encrypted backups and signed consent documents) - global - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Server hosting, object storage and backups; all data, encrypted with keys held only by EDECA) - Türkiye (Istanbul); contracting entity: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (Service emails: sign-in codes, consent links) - USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Push notifications to clinic devices; device token and a generic text, no patient data) - USA - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Bot protection of the online booking page; IP address and technical browser data. Cloudflare also uses these signals as an independent controller to improve Turnstile) - USA / global - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Klirena Assistant: paid plans only, when a user asks a question; the question and the minimum data needed to answer it – patient initials instead of names; no ID numbers, phone numbers, photos or clinical notes; not used for model training) - USA - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (Hosting of the klirena.com website, including the online booking and patient pages; receives technical request data such as IP addresses) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub privacy statement</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, Messenger and Instagram messaging APIs; only when a clinic connects these channels) - Ireland / USA - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Clinic subscription management; no patient data) - USA - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Previous infrastructure, read-only until its deletion by 31 December 2026 at the latest) - EU (Ireland) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Independent controller (not a processor):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Hosting of the klirena.com website files. GitHub logs visitors' IP addresses for its own security as an independent controller. Data entered by patients is sent directly to the Klirena server in Türkiye) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub privacy statement</a></li>
     </ul>
     <p>These processors are contractually bound to protect your data and use it only for the purposes we instruct.</p>
     <p>When a Clinic User sends a message to a patient through WhatsApp or SMS, the message is sent from the Clinic User's own device and account; that communication is subject to the terms and privacy policy of the respective messaging provider.</p>
@@ -476,7 +490,7 @@
 <div class="container lang-block" lang="de" data-lang="de" hidden>
 <p class="disclaimer">Diese Übersetzung dient nur der Information. Im Zweifelsfall ist die englische Fassung maßgeblich.</p>
 <h1>Datenschutzerklärung</h1>
-    <p class="updated">Zuletzt aktualisiert: November 2026</p>
+    <p class="updated">Zuletzt aktualisiert: Dezember 2026</p>
 
     <p>Klirena wird von der <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> („EDECA“, „wir“, „uns“ oder „unser“) betrieben, einer türkischen Gesellschaft mit beschränkter Haftung mit Sitz in Akhisar, Manisa, Türkiye. Der Dienst wird von Dr. med. Atilla Cengiz (Gründer und ärztlicher Leiter) vertreten und ärztlich beaufsichtigt. Diese Datenschutzerklärung erläutert, wie wir personenbezogene Daten erheben, verwenden, speichern und schützen, die über die mobile Klirena-Anwendung, das Klirena-Webpanel und die patientenseitigen Seiten des Dienstes (Online-Terminbuchung, Warteliste, Gesundheitsfragebögen vor dem Termin, Terminbestätigung, Fotofreigabe und Patientenportal) verarbeitet werden.</p>
 
@@ -585,7 +599,7 @@
     <h2>5. Datenspeicherung, Sicherheit und internationale Übermittlungen</h2>
 
     <h3>5.1 Speicherung</h3>
-    <p>Sämtliche Daten werden auf der Infrastruktur von Supabase gespeichert (AWS-Server, überwiegend in Europa). Die Daten werden im Ruhezustand (AES-256) und bei der Übertragung (TLS 1.3) verschlüsselt.</p>
+    <p>Seit dem 6. Dezember 2026 werden alle Daten auf einem für Klirena reservierten Cloud-Server in der Region Huawei Cloud Türkiye-Istanbul gespeichert. Die Festplatte ist mit LUKS2 verschlüsselt; der Schlüssel liegt ausschließlich bei EDECA, sodass der Hosting-Anbieter die gespeicherten Daten nicht lesen kann. Unterzeichnete Einwilligungen werden zusätzlich einzeln verschlüsselt (AES-256-GCM), eine zweite Kopie liegt in einem getrennten Speicherbereich. Tägliche Sicherungen sind verschlüsselt, ihr Schlüssel wird offline aufbewahrt. Alle Verbindungen nutzen TLS. Die bisherige Infrastruktur (Supabase, AWS Irland) bleibt bis zu ihrer Löschung, spätestens am 31. Dezember 2026, schreibgeschützt bestehen.</p>
 
     <h3>5.2 Sicherheitsmaßnahmen</h3>
     <ul>
@@ -606,10 +620,11 @@
     <p>Patienten sollten diese Links nicht weiterleiten. Wurde ein Link möglicherweise an eine andere Person weitergegeben, kann der Patient seine Klinik ersuchen, ihn zu widerrufen.</p>
 
     <h3>5.4 Internationale Übermittlungen</h3>
-    <p>Daten können bei der Verarbeitung durch unsere Infrastrukturanbieter in Länder außerhalb der Türkei oder des Europäischen Wirtschaftsraums übermittelt werden. Wir stellen geeignete Garantien sicher durch:</p>
+    <p>Für Kliniken im Europäischen Wirtschaftsraum, im Vereinigten Königreich oder in der Schweiz ist die Verarbeitung durch EDECA in der Türkei eine internationale Übermittlung. Sie ist durch unseren Auftragsverarbeitungsvertrag (AVV) und die Standardvertragsklauseln der Europäischen Kommission (Beschluss 2021/914, Modul 2) abgesichert: <a href="dpa.html">klirena.com/dpa</a>. Weiterübermittlungen an die in Abschnitt 9 genannten Anbieter erfolgen nur auf Grundlage ihrer Auftragsverarbeitungsbedingungen, die Standardvertragsklauseln oder das EU-US Data Privacy Framework enthalten.</p>
     <ul>
-      <li>Standardvertragsklauseln (SCCs) mit Supabase und unseren weiteren Infrastrukturanbietern</li>
-      <li>Verschlüsselung der Daten bei der Übertragung und im Ruhezustand</li>
+      <li>Patientenakten und Fotos werden ausschließlich in der Türkei gespeichert</li>
+      <li>Anbieter außerhalb der Türkei erhalten nur die für ihre Funktion erforderlichen Mindestdaten (Abschnitt 9)</li>
+      <li>Verschlüsselung bei der Übertragung und im Ruhezustand</li>
     </ul>
 
     <h2>6. Speicherdauer</h2>
@@ -646,14 +661,20 @@
     <p>Anträge auf Löschung von Patientendaten sind an den verantwortlichen Klinik-Nutzer zu richten. EDECA unterstützt die Klinik-Nutzer bei der Erfüllung solcher Anträge. Dies gilt auch für Daten, die ein Patient über eine Online-Buchungsseite, einen Gesundheitsfragebogen oder das Patientenportal eingegeben hat.</p>
 
     <h2>9. Dienste Dritter</h2>
-    <p>Wir setzen die folgenden Auftragsverarbeiter ein, die unseren Dienst unterstützen:</p>
+    <p>Für die Erbringung des Dienstes setzen wir folgende Auftragsverarbeiter (Unterauftragsverarbeiter) ein:</p>
     <ul>
-      <li><strong>Supabase</strong> (Datenbank, Speicher, Authentifizierung) - AWS EU / USA - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (Versand transaktionaler E-Mails) - EU / USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (R2-Objektspeicher für verschlüsselte Sicherungen und unterzeichnete Einwilligungsdokumente) - weltweit - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Server-Hosting, Objektspeicher und Sicherungen; alle Daten, verschlüsselt mit Schlüsseln, die nur EDECA besitzt) - Türkei (Istanbul); Vertragspartner: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (Dienst-E-Mails: Anmeldecodes, Einwilligungslinks) - USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Push-Benachrichtigungen an Geräte der Klinik; Geräte-Token und ein allgemeiner Text, keine Patientendaten) - USA - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Bot-Schutz der Online-Terminbuchung; IP-Adresse und technische Browserdaten. Cloudflare nutzt diese Signale auch als eigenständiger Verantwortlicher zur Verbesserung von Turnstile) - USA / weltweit - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Klirena-Assistent: nur in kostenpflichtigen Tarifen, wenn ein Nutzer eine Frage stellt; die Frage und die zur Beantwortung minimal nötigen Daten – Initialen statt Patientennamen; keine Ausweisnummern, Telefonnummern, Fotos oder klinischen Notizen; keine Nutzung zum Modelltraining) - USA - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (Hosting der Website klirena.com einschließlich der Online-Buchungs- und Patientenseiten; empfängt technische Anfragedaten wie IP-Adressen) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub-Datenschutzerklärung</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, Messenger- und Instagram-Messaging-APIs; nur wenn eine Klinik diese Kanäle verbindet) - Irland / USA - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Verwaltung des Klinik-Abonnements; keine Patientendaten) - USA - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Bisherige Infrastruktur, schreibgeschützt bis zur Löschung spätestens am 31. Dezember 2026) - EU (Irland) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Eigenständiger Verantwortlicher (kein Auftragsverarbeiter):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Hosting der Dateien der Website klirena.com. GitHub protokolliert die IP-Adressen der Besucher zu eigenen Sicherheitszwecken als eigenständiger Verantwortlicher. Von Patienten eingegebene Daten werden direkt an den Klirena-Server in der Türkei gesendet) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub-Datenschutzerklärung</a></li>
     </ul>
     <p>Diese Auftragsverarbeiter sind vertraglich verpflichtet, Ihre Daten zu schützen und sie ausschließlich für die von uns vorgegebenen Zwecke zu verwenden.</p>
     <p>Sendet ein Klinik-Nutzer einem Patienten eine Nachricht über WhatsApp oder SMS, wird die Nachricht vom eigenen Gerät und Konto des Klinik-Nutzers versandt; diese Kommunikation unterliegt den Nutzungsbedingungen und der Datenschutzerklärung des jeweiligen Messaging-Anbieters.</p>
@@ -687,7 +708,7 @@
 <div class="container lang-block" lang="es" data-lang="es" hidden>
 <p class="disclaimer">Esta traducción se ofrece solo por comodidad. En caso de discrepancia, prevalece la versión en inglés.</p>
 <h1>Política de Privacidad</h1>
-    <p class="updated">Última actualización: noviembre de 2026</p>
+    <p class="updated">Última actualización: diciembre de 2026</p>
 
     <p>Klirena es operado por <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> («EDECA», «nosotros», «nos» o «nuestro»), una sociedad de responsabilidad limitada turca con domicilio en Akhisar, Manisa, Türkiye. El Servicio está representado y supervisado clínicamente por el Dr. Atilla Cengiz (fundador y director médico). La presente política de privacidad explica cómo recopilamos, utilizamos, almacenamos y protegemos los datos personales tratados a través de la aplicación móvil Klirena, el panel web de Klirena y las páginas del Servicio destinadas a los pacientes (reserva en línea, lista de espera, formularios de salud previos a la consulta, confirmación de citas, compartición de fotografías y portal del paciente).</p>
 
@@ -796,7 +817,7 @@
     <h2>5. Almacenamiento, seguridad y transferencias internacionales de datos</h2>
 
     <h3>5.1 Almacenamiento</h3>
-    <p>Todos los datos se almacenan en la infraestructura de Supabase (servidores de AWS, principalmente en Europa). Los datos se cifran en reposo (AES-256) y en tránsito (TLS 1.3).</p>
+    <p>Desde el 6 de diciembre de 2026, todos los datos se almacenan en un servidor en la nube reservado para Klirena en la región Huawei Cloud Türkiye-Estambul. El disco está cifrado (LUKS2) con una clave que solo posee EDECA, por lo que el proveedor de alojamiento no puede leer los datos almacenados. Los consentimientos firmados se cifran además uno a uno (AES-256-GCM) y se guarda una segunda copia en un espacio de almacenamiento separado. Las copias de seguridad diarias están cifradas y su clave se conserva fuera de línea. Todas las conexiones usan TLS. La infraestructura anterior (Supabase, AWS Irlanda) se mantiene en solo lectura hasta su eliminación, a más tardar el 31 de diciembre de 2026.</p>
 
     <h3>5.2 Medidas de seguridad</h3>
     <ul>
@@ -817,10 +838,11 @@
     <p>Los pacientes no deben reenviar estos enlaces. Si un enlace pudiera haberse compartido con otra persona, el paciente puede solicitar a su clínica que lo revoque.</p>
 
     <h3>5.4 Transferencias internacionales</h3>
-    <p>Los datos pueden transferirse fuera de Türkiye o del Espacio Económico Europeo cuando son tratados por nuestros proveedores de infraestructura. Garantizamos salvaguardias adecuadas mediante:</p>
+    <p>Para las clínicas del Espacio Económico Europeo, el Reino Unido o Suiza, el tratamiento por EDECA en Turquía constituye una transferencia internacional. Está amparada por nuestro Acuerdo de Encargo del Tratamiento (DPA) y las Cláusulas Contractuales Tipo de la Comisión Europea (Decisión 2021/914, módulo 2), disponibles en <a href="dpa.html">klirena.com/dpa</a>. Las transferencias ulteriores a los proveedores de la sección 9 solo se realizan conforme a sus condiciones de tratamiento de datos, que incluyen Cláusulas Contractuales Tipo o el Marco de Privacidad de Datos UE-EE. UU.</p>
     <ul>
-      <li>Cláusulas contractuales tipo (CCT) suscritas con Supabase y nuestros demás proveedores de infraestructura</li>
-      <li>El cifrado de los datos en tránsito y en reposo</li>
+      <li>Los historiales y las fotos de los pacientes se almacenan solo en Turquía</li>
+      <li>Los proveedores fuera de Turquía reciben solo los datos mínimos necesarios para su función (sección 9)</li>
+      <li>Cifrado en tránsito y en reposo</li>
     </ul>
 
     <h2>6. Conservación de los datos</h2>
@@ -857,14 +879,20 @@
     <p>Las solicitudes de supresión de datos de pacientes deben dirigirse al Usuario Clínico responsable. EDECA asistirá a los Usuarios Clínicos en la atención de dichas solicitudes. Lo anterior se aplica también a los datos que un paciente haya introducido a través de una página de reserva en línea, un formulario de salud o el portal del paciente.</p>
 
     <h2>9. Servicios de terceros</h2>
-    <p>Utilizamos los siguientes encargados del tratamiento, que prestan apoyo a nuestro servicio:</p>
+    <p>Utilizamos los siguientes encargados (subencargados) del tratamiento para prestar el servicio:</p>
     <ul>
-      <li><strong>Supabase</strong> (base de datos, almacenamiento, autenticación) - AWS UE / EE. UU. - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (envío de correos electrónicos transaccionales) - UE / EE. UU. - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (almacenamiento de objetos R2 para copias de seguridad cifradas y documentos de consentimiento firmados) - global - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Alojamiento del servidor, almacenamiento de objetos y copias de seguridad; todos los datos, cifrados con claves que solo posee EDECA) - Turquía (Estambul); entidad contratante: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (Correos del servicio: códigos de acceso, enlaces de consentimiento) - EE. UU. - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Notificaciones push a los dispositivos de la clínica; identificador del dispositivo y un texto genérico, sin datos de pacientes) - EE. UU. - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Protección contra bots de la página de reserva en línea; dirección IP y datos técnicos del navegador. Cloudflare también usa estas señales como responsable independiente para mejorar Turnstile) - EE. UU. / global - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Asistente Klirena: solo en planes de pago, cuando un usuario hace una pregunta; la pregunta y los datos mínimos necesarios para responderla – iniciales en lugar del nombre del paciente; sin números de identidad, teléfonos, fotos ni notas clínicas; no se usa para entrenar modelos) - EE. UU. - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (alojamiento del sitio web klirena.com, incluidas las páginas de reserva en línea y para pacientes; recibe datos técnicos de las solicitudes, como direcciones IP) - EE. UU. - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">declaración de privacidad de GitHub</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform y API de mensajería de Messenger e Instagram; solo si una clínica conecta estos canales) - Irlanda / EE. UU. - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Gestión de la suscripción de la clínica; sin datos de pacientes) - EE. UU. - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Infraestructura anterior, en solo lectura hasta su eliminación a más tardar el 31 de diciembre de 2026) - UE (Irlanda) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Responsable independiente (no es encargado del tratamiento):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Alojamiento de los archivos del sitio web klirena.com. GitHub registra las direcciones IP de los visitantes para su propia seguridad como responsable independiente. Los datos que introducen los pacientes se envían directamente al servidor de Klirena en Turquía) - EE. UU. - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">declaración de privacidad de GitHub</a></li>
     </ul>
     <p>Estos encargados del tratamiento están obligados contractualmente a proteger sus datos y a utilizarlos únicamente para los fines que les indiquemos.</p>
     <p>Cuando un Usuario Clínico envía un mensaje a un paciente a través de WhatsApp o SMS, el mensaje se envía desde el propio dispositivo y la propia cuenta del Usuario Clínico; dicha comunicación está sujeta a las condiciones y a la política de privacidad del proveedor de mensajería correspondiente.</p>
@@ -898,7 +926,7 @@
 <div class="container lang-block" lang="fr" data-lang="fr" hidden>
 <p class="disclaimer">Cette traduction est fournie à titre indicatif. En cas de divergence, la version anglaise prévaut.</p>
 <h1>Politique de confidentialité</h1>
-    <p class="updated">Dernière mise à jour : novembre 2026</p>
+    <p class="updated">Dernière mise à jour : décembre 2026</p>
 
     <p>Klirena est exploité par <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> (« EDECA », « nous », « notre » ou « nos »), une société à responsabilité limitée de droit turc établie à Akhisar, Manisa, Türkiye. Le Service est représenté et placé sous la supervision clinique du Dr Atilla Cengiz, docteur en médecine (fondateur et directeur médical). La présente politique de confidentialité explique comment nous collectons, utilisons, conservons et protégeons les données à caractère personnel traitées par l'intermédiaire de l'application mobile Klirena, du panneau web Klirena et des pages du Service destinées aux patients (prise de rendez-vous en ligne, liste d'attente, formulaires de santé préalables à la consultation, confirmation de rendez-vous, partage de photos et portail patient).</p>
 
@@ -1007,7 +1035,7 @@
     <h2>5. Stockage des données, sécurité et transferts internationaux</h2>
 
     <h3>5.1 Stockage</h3>
-    <p>Toutes les données sont stockées sur l'infrastructure Supabase (serveurs AWS, principalement situés en Europe). Les données sont chiffrées au repos (AES-256) et en transit (TLS 1.3).</p>
+    <p>Depuis le 6 décembre 2026, toutes les données sont stockées sur un serveur cloud réservé à Klirena dans la région Huawei Cloud Türkiye-Istanbul. Le disque est chiffré (LUKS2) avec une clé détenue uniquement par EDECA : l'hébergeur ne peut pas lire les données stockées. Les consentements signés sont en outre chiffrés un par un (AES-256-GCM) et une seconde copie est conservée dans un espace de stockage distinct. Les sauvegardes quotidiennes sont chiffrées et leur clé est conservée hors ligne. Toutes les connexions utilisent TLS. L'ancienne infrastructure (Supabase, AWS Irlande) est conservée en lecture seule jusqu'à sa suppression, au plus tard le 31 décembre 2026.</p>
 
     <h3>5.2 Mesures de sécurité</h3>
     <ul>
@@ -1028,10 +1056,11 @@
     <p>Les patients ne doivent pas transférer ces liens. Si un lien est susceptible d'avoir été communiqué à une autre personne, le patient peut demander à sa clinique de le révoquer.</p>
 
     <h3>5.4 Transferts internationaux</h3>
-    <p>Les données peuvent être transférées en dehors de la Türkiye ou de l'Espace économique européen lorsqu'elles sont traitées par nos fournisseurs d'infrastructure. Nous garantissons des garanties appropriées au moyen :</p>
+    <p>Pour les cabinets situés dans l'Espace économique européen, au Royaume-Uni ou en Suisse, le traitement par EDECA en Turquie constitue un transfert international. Il est encadré par notre accord de sous-traitance (DPA) et les clauses contractuelles types de la Commission européenne (décision 2021/914, module 2), disponibles sur <a href="dpa.html">klirena.com/dpa</a>. Les transferts ultérieurs vers les prestataires de la section 9 ne s'effectuent que dans le cadre de leurs conditions de traitement des données, qui incluent des clauses contractuelles types ou le cadre de protection des données UE–États-Unis.</p>
     <ul>
-      <li>de clauses contractuelles types (CCT) conclues avec Supabase et nos autres fournisseurs d'infrastructure</li>
-      <li>du chiffrement des données en transit et au repos</li>
+      <li>Les dossiers et les photos des patients sont stockés uniquement en Turquie</li>
+      <li>Les prestataires hors de Turquie ne reçoivent que les données minimales nécessaires à leur fonction (section 9)</li>
+      <li>Chiffrement en transit et au repos</li>
     </ul>
 
     <h2>6. Conservation des données</h2>
@@ -1068,14 +1097,20 @@
     <p>Les demandes de suppression des données des patients doivent être adressées à l'Utilisateur Clinique responsable. EDECA assistera les Utilisateurs Cliniques dans le traitement de ces demandes. Cela s'applique également aux données qu'un patient a saisies par l'intermédiaire d'une page de prise de rendez-vous en ligne, d'un formulaire de santé ou du portail patient.</p>
 
     <h2>9. Services tiers</h2>
-    <p>Nous faisons appel aux sous-traitants suivants, qui contribuent à la fourniture de notre service :</p>
+    <p>Nous faisons appel aux sous-traitants (sous-traitants ultérieurs) suivants pour fournir le service :</p>
     <ul>
-      <li><strong>Supabase</strong> (base de données, stockage, authentification) - AWS UE / États-Unis - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (envoi d'e-mails transactionnels) - UE / États-Unis - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (stockage d'objets R2 pour les sauvegardes chiffrées et les documents de consentement signés) - monde entier - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Hébergement du serveur, stockage objet et sauvegardes ; toutes les données, chiffrées avec des clés détenues uniquement par EDECA) - Turquie (Istanbul) ; entité contractante : Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (E-mails de service : codes de connexion, liens de consentement) - États-Unis - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Notifications push vers les appareils du cabinet ; identifiant d'appareil et texte générique, sans données de patient) - États-Unis - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Protection anti-robots de la page de réservation en ligne ; adresse IP et données techniques du navigateur. Cloudflare utilise aussi ces signaux, en tant que responsable du traitement indépendant, pour améliorer Turnstile) - États-Unis / mondial - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Assistant Klirena : offres payantes uniquement, lorsqu'un utilisateur pose une question ; la question et les données minimales nécessaires pour y répondre – initiales au lieu du nom du patient ; ni numéro d'identité, ni téléphone, ni photo, ni note clinique ; non utilisé pour l'entraînement de modèles) - États-Unis - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (hébergement du site web klirena.com, y compris les pages de prise de rendez-vous en ligne et les pages destinées aux patients ; reçoit des données techniques de requête telles que les adresses IP) - États-Unis - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Déclaration de confidentialité de GitHub</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, API de messagerie Messenger et Instagram ; uniquement si une clinique connecte ces canaux) - Irlande / États-Unis - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Gestion de l'abonnement du cabinet ; aucune donnée de patient) - États-Unis - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Ancienne infrastructure, en lecture seule jusqu'à sa suppression au plus tard le 31 décembre 2026) - UE (Irlande) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Responsable du traitement indépendant (non sous-traitant) :</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Hébergement des fichiers du site klirena.com. GitHub enregistre l'adresse IP des visiteurs pour sa propre sécurité, en tant que responsable du traitement indépendant. Les données saisies par les patients sont envoyées directement au serveur Klirena en Turquie) - États-Unis - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">déclaration de confidentialité de GitHub</a></li>
     </ul>
     <p>Ces sous-traitants sont contractuellement tenus de protéger vos données et de ne les utiliser qu'aux fins que nous leur indiquons.</p>
     <p>Lorsqu'un Utilisateur Clinique envoie un message à un patient via WhatsApp ou SMS, le message est envoyé depuis l'appareil et le compte propres de l'Utilisateur Clinique ; cette communication est soumise aux conditions d'utilisation et à la politique de confidentialité du fournisseur de messagerie concerné.</p>
@@ -1109,7 +1144,7 @@
 <div class="container lang-block" lang="it" data-lang="it" hidden>
 <p class="disclaimer">Questa traduzione è fornita per comodità. In caso di discrepanza prevale la versione inglese.</p>
 <h1>Informativa sulla privacy</h1>
-    <p class="updated">Ultimo aggiornamento: novembre 2026</p>
+    <p class="updated">Ultimo aggiornamento: dicembre 2026</p>
 
     <p>Klirena è gestito da <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> ("EDECA", "noi" o "nostro"), una società a responsabilità limitata di diritto turco con sede ad Akhisar, Manisa, Türkiye. Il Servizio è rappresentato e posto sotto la supervisione clinica del Dott. Atilla Cengiz, medico chirurgo (fondatore e direttore sanitario). La presente informativa sulla privacy illustra le modalità con cui raccogliamo, utilizziamo, conserviamo e proteggiamo i dati personali trattati tramite l'applicazione mobile Klirena, il pannello web Klirena e le pagine del Servizio destinate ai pazienti (prenotazione online, lista d'attesa, moduli sanitari pre-visita, conferma dell'appuntamento, condivisione di foto e portale del paziente).</p>
 
@@ -1218,7 +1253,7 @@
     <h2>5. Conservazione dei dati, sicurezza e trasferimenti internazionali</h2>
 
     <h3>5.1 Archiviazione</h3>
-    <p>Tutti i dati sono archiviati sull'infrastruttura Supabase (server AWS, principalmente in Europa). I dati sono cifrati a riposo (AES-256) e in transito (TLS 1.3).</p>
+    <p>Dal 6 dicembre 2026 tutti i dati sono archiviati su un server cloud riservato a Klirena nella regione Huawei Cloud Türkiye-Istanbul. Il disco è cifrato (LUKS2) con una chiave detenuta solo da EDECA, quindi il fornitore di hosting non può leggere i dati archiviati. I consensi firmati sono inoltre cifrati uno per uno (AES-256-GCM) e una seconda copia è conservata in uno spazio di archiviazione separato. I backup giornalieri sono cifrati e la loro chiave è conservata offline. Tutte le connessioni usano TLS. La precedente infrastruttura (Supabase, AWS Irlanda) è mantenuta in sola lettura fino alla sua cancellazione, al più tardi il 31 dicembre 2026.</p>
 
     <h3>5.2 Misure di sicurezza</h3>
     <ul>
@@ -1239,10 +1274,11 @@
     <p>I pazienti non devono inoltrare tali link. Qualora un link possa essere stato condiviso con un'altra persona, il paziente può chiedere alla propria clinica di revocarlo.</p>
 
     <h3>5.4 Trasferimenti internazionali</h3>
-    <p>I dati possono essere trasferiti al di fuori della Türkiye o dello Spazio economico europeo quando sono trattati dai nostri fornitori di infrastruttura. Garantiamo garanzie adeguate mediante:</p>
+    <p>Per le cliniche dello Spazio economico europeo, del Regno Unito o della Svizzera, il trattamento da parte di EDECA in Turchia costituisce un trasferimento internazionale. È disciplinato dal nostro accordo sul trattamento dei dati (DPA) e dalle clausole contrattuali standard della Commissione europea (decisione 2021/914, modulo 2), disponibili su <a href="dpa.html">klirena.com/dpa</a>. I trasferimenti successivi ai fornitori della sezione 9 avvengono solo in base alle loro condizioni sul trattamento dei dati, che includono clausole contrattuali standard o il quadro UE-USA per la protezione dei dati.</p>
     <ul>
-      <li>Clausole contrattuali standard (SCC) stipulate con Supabase e con gli altri nostri fornitori di infrastruttura</li>
-      <li>Cifratura dei dati in transito e a riposo</li>
+      <li>Cartelle e foto dei pazienti sono archiviate solo in Turchia</li>
+      <li>I fornitori al di fuori della Turchia ricevono solo i dati minimi necessari alla loro funzione (sezione 9)</li>
+      <li>Cifratura in transito e a riposo</li>
     </ul>
 
     <h2>6. Conservazione dei dati</h2>
@@ -1279,14 +1315,20 @@
     <p>Le richieste di eliminazione dei dati dei pazienti devono essere rivolte all'Utente Clinica responsabile. EDECA assisterà gli Utenti Clinica nell'evasione di tali richieste. Ciò vale anche per i dati che un paziente ha inserito tramite una pagina di prenotazione online, un modulo sanitario o il portale del paziente.</p>
 
     <h2>9. Servizi di terze parti</h2>
-    <p>Ci avvaliamo dei seguenti responsabili del trattamento, che supportano il nostro servizio:</p>
+    <p>Per fornire il servizio ci avvaliamo dei seguenti responsabili (sub-responsabili) del trattamento:</p>
     <ul>
-      <li><strong>Supabase</strong> (database, archiviazione, autenticazione) - AWS UE / USA - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (invio di e-mail transazionali) - UE / USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (archiviazione di oggetti R2 per backup cifrati e documenti di consenso firmati) - globale - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Hosting del server, archiviazione a oggetti e backup; tutti i dati, cifrati con chiavi detenute solo da EDECA) - Turchia (Istanbul); entità contraente: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (E-mail di servizio: codici di accesso, link di consenso) - USA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Notifiche push ai dispositivi della clinica; token del dispositivo e un testo generico, nessun dato dei pazienti) - USA - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Protezione anti-bot della pagina di prenotazione online; indirizzo IP e dati tecnici del browser. Cloudflare usa questi segnali anche come titolare autonomo per migliorare Turnstile) - USA / globale - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Assistente Klirena: solo nei piani a pagamento, quando un utente pone una domanda; la domanda e i dati minimi necessari per rispondere – iniziali al posto del nome del paziente; nessun numero identificativo, telefono, foto o nota clinica; non usato per addestrare modelli) - USA - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (hosting del sito web klirena.com, comprese le pagine di prenotazione online e le pagine per i pazienti; riceve dati tecnici delle richieste, quali gli indirizzi IP) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Informativa sulla privacy di GitHub</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, API di messaggistica Messenger e Instagram; solo se una clinica collega questi canali) - Irlanda / USA - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Gestione dell'abbonamento della clinica; nessun dato dei pazienti) - USA - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Infrastruttura precedente, in sola lettura fino alla cancellazione al più tardi il 31 dicembre 2026) - UE (Irlanda) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Titolare autonomo del trattamento (non responsabile):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Hosting dei file del sito klirena.com. GitHub registra gli indirizzi IP dei visitatori per la propria sicurezza come titolare autonomo. I dati inseriti dai pazienti sono inviati direttamente al server Klirena in Turchia) - USA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">informativa sulla privacy di GitHub</a></li>
     </ul>
     <p>Tali responsabili del trattamento sono contrattualmente vincolati a proteggere i Suoi dati e a utilizzarli esclusivamente per le finalità da noi indicate.</p>
     <p>Quando un Utente Clinica invia un messaggio a un paziente tramite WhatsApp o SMS, il messaggio viene inviato dal dispositivo e dall'account propri dell'Utente Clinica; tale comunicazione è soggetta ai termini e all'informativa sulla privacy del rispettivo fornitore del servizio di messaggistica.</p>
@@ -1320,7 +1362,7 @@
 <div class="container lang-block" lang="pt" data-lang="pt" hidden>
 <p class="disclaimer">Esta tradução é fornecida apenas por conveniência. Em caso de divergência, prevalece a versão em inglês.</p>
 <h1>Política de Privacidade</h1>
-    <p class="updated">Última atualização: novembro de 2026</p>
+    <p class="updated">Última atualização: dezembro de 2026</p>
 
     <p>O Klirena é explorado pela <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> ("EDECA", "nós", "nos" ou "nosso"), uma sociedade de responsabilidade limitada de direito turco com sede em Akhisar, Manisa, Türkiye. O Serviço é representado e supervisionado clinicamente pelo Dr. Atilla Cengiz, médico (fundador e diretor clínico). A presente política de privacidade explica como recolhemos, utilizamos, conservamos e protegemos os dados pessoais tratados através da aplicação móvel Klirena, do painel web Klirena e das páginas do Serviço destinadas aos pacientes (marcação online, lista de espera, formulários de saúde pré-consulta, confirmação de consultas, partilha de fotografias e portal do paciente).</p>
 
@@ -1429,7 +1471,7 @@
     <h2>5. Armazenamento de dados, segurança e transferências internacionais</h2>
 
     <h3>5.1 Armazenamento</h3>
-    <p>Todos os dados são armazenados na infraestrutura da Supabase (servidores AWS, principalmente na Europa). Os dados são cifrados em repouso (AES-256) e em trânsito (TLS 1.3).</p>
+    <p>Desde 6 de dezembro de 2026, todos os dados são armazenados num servidor na nuvem reservado à Klirena na região Huawei Cloud Türkiye-Istambul. O disco está cifrado (LUKS2) com uma chave detida apenas pela EDECA, pelo que o fornecedor de alojamento não consegue ler os dados armazenados. Os consentimentos assinados são ainda cifrados um a um (AES-256-GCM) e uma segunda cópia é mantida num espaço de armazenamento separado. As cópias de segurança diárias são cifradas e a sua chave é guardada offline. Todas as ligações usam TLS. A infraestrutura anterior (Supabase, AWS Irlanda) é mantida apenas para leitura até à sua eliminação, o mais tardar a 31 de dezembro de 2026.</p>
 
     <h3>5.2 Medidas de segurança</h3>
     <ul>
@@ -1450,10 +1492,11 @@
     <p>Os pacientes não devem reencaminhar estas ligações. Se uma ligação puder ter sido partilhada com outra pessoa, o paciente pode pedir à sua clínica que a revogue.</p>
 
     <h3>5.4 Transferências internacionais</h3>
-    <p>Os dados podem ser transferidos para fora da Türkiye ou do Espaço Económico Europeu quando tratados pelos nossos prestadores de infraestrutura. Asseguramos garantias adequadas através de:</p>
+    <p>Para as clínicas do Espaço Económico Europeu, do Reino Unido ou da Suíça, o tratamento pela EDECA na Turquia constitui uma transferência internacional. Está abrangido pelo nosso Acordo de Tratamento de Dados (DPA) e pelas Cláusulas Contratuais-Tipo da Comissão Europeia (Decisão 2021/914, módulo 2), disponíveis em <a href="dpa.html">klirena.com/dpa</a>. As transferências ulteriores para os prestadores da secção 9 só ocorrem ao abrigo das suas condições de tratamento de dados, que incluem Cláusulas Contratuais-Tipo ou o Quadro de Privacidade de Dados UE-EUA.</p>
     <ul>
-      <li>Cláusulas Contratuais-Tipo (CCT) celebradas com a Supabase e com os nossos outros prestadores de infraestrutura</li>
-      <li>Cifragem dos dados em trânsito e em repouso</li>
+      <li>Os registos e as fotografias dos pacientes são armazenados apenas na Turquia</li>
+      <li>Os prestadores fora da Turquia recebem apenas os dados mínimos necessários à sua função (secção 9)</li>
+      <li>Cifragem em trânsito e em repouso</li>
     </ul>
 
     <h2>6. Conservação dos dados</h2>
@@ -1490,14 +1533,20 @@
     <p>Os pedidos de eliminação de dados de pacientes devem ser dirigidos ao Utilizador Clínico responsável. A EDECA apoiará os Utilizadores Clínicos no cumprimento desses pedidos. O mesmo se aplica aos dados que um paciente tenha introduzido através de uma página de marcação online, de um formulário de saúde ou do portal do paciente.</p>
 
     <h2>9. Serviços de terceiros</h2>
-    <p>Recorremos aos seguintes subcontratantes, que apoiam o nosso serviço:</p>
+    <p>Utilizamos os seguintes subcontratantes (subcontratantes ulteriores) para prestar o serviço:</p>
     <ul>
-      <li><strong>Supabase</strong> (base de dados, armazenamento, autenticação) - AWS UE / EUA - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (envio de e-mails transacionais) - UE / EUA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (armazenamento de objetos R2 para cópias de segurança cifradas e documentos de consentimento assinados) - global - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Alojamento do servidor, armazenamento de objetos e cópias de segurança; todos os dados, cifrados com chaves detidas apenas pela EDECA) - Turquia (Istambul); entidade contratante: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (E-mails do serviço: códigos de acesso, links de consentimento) - EUA - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Notificações push para os dispositivos da clínica; identificador do dispositivo e um texto genérico, sem dados de pacientes) - EUA - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Proteção contra bots da página de marcação online; endereço IP e dados técnicos do navegador. A Cloudflare também usa estes sinais, como responsável independente, para melhorar o Turnstile) - EUA / global - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Assistente Klirena: apenas nos planos pagos, quando um utilizador faz uma pergunta; a pergunta e os dados mínimos necessários para responder – iniciais em vez do nome do paciente; sem números de identificação, telefones, fotos ou notas clínicas; não utilizado para treinar modelos) - EUA - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (alojamento do sítio web klirena.com, incluindo as páginas de marcação online e as páginas para pacientes; recebe dados técnicos dos pedidos, como endereços IP) - EUA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Declaração de privacidade do GitHub</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform e APIs de mensagens do Messenger e Instagram; apenas quando uma clínica liga estes canais) - Irlanda / EUA - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Gestão da subscrição da clínica; sem dados de pacientes) - EUA - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Infraestrutura anterior, apenas para leitura até à eliminação, o mais tardar a 31 de dezembro de 2026) - UE (Irlanda) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Responsável independente (não é subcontratante):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Alojamento dos ficheiros do site klirena.com. O GitHub regista os endereços IP dos visitantes para a sua própria segurança, como responsável independente. Os dados introduzidos pelos pacientes são enviados diretamente para o servidor da Klirena na Turquia) - EUA - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">declaração de privacidade do GitHub</a></li>
     </ul>
     <p>Estes subcontratantes estão contratualmente obrigados a proteger os seus dados e a utilizá-los apenas para as finalidades que lhes indicamos.</p>
     <p>Quando um Utilizador Clínico envia uma mensagem a um paciente através do WhatsApp ou de SMS, a mensagem é enviada a partir do dispositivo e da conta do próprio Utilizador Clínico; essa comunicação está sujeita aos termos e à política de privacidade do respetivo prestador de serviços de mensagens.</p>
@@ -1531,7 +1580,7 @@
 <div class="container lang-block" lang="ru" data-lang="ru" hidden>
 <p class="disclaimer">Перевод предоставлен для удобства. В случае расхождений преимущественную силу имеет версия на английском языке.</p>
 <h1>Политика конфиденциальности</h1>
-    <p class="updated">Последнее обновление: ноябрь 2026 г.</p>
+    <p class="updated">Последнее обновление: декабрь 2026 г.</p>
 
     <p>Оператором Klirena является <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong> («EDECA», «мы», «нас» или «наш»), турецкое общество с ограниченной ответственностью, находящееся в г. Акхисар, Маниса, Турция. Сервис представляет и осуществляет клинический надзор за ним Atilla Cengiz, MD (основатель и медицинский директор). Настоящая политика конфиденциальности разъясняет, каким образом мы собираем, используем, храним и защищаем персональные данные, обрабатываемые посредством мобильного приложения Klirena, веб-панели Klirena и страниц Сервиса, предназначенных для пациентов (онлайн-запись, лист ожидания, анкеты о состоянии здоровья перед визитом, подтверждение записи, обмен фотографиями и портал пациента).</p>
 
@@ -1640,7 +1689,7 @@
     <h2>5. Хранение данных, безопасность и международная передача</h2>
 
     <h3>5.1 Хранение</h3>
-    <p>Все данные хранятся в инфраструктуре Supabase (серверы AWS, преимущественно в Европе). Данные шифруются при хранении (AES-256) и при передаче (TLS 1.3).</p>
+    <p>С 6 декабря 2026 г. все данные хранятся на облачном сервере, выделенном для Klirena в регионе Huawei Cloud Türkiye-Стамбул. Диск зашифрован (LUKS2), ключ находится только у EDECA, поэтому хостинг-провайдер не может прочитать хранимые данные. Подписанные согласия дополнительно шифруются по отдельности (AES-256-GCM), вторая копия хранится в отдельном хранилище. Ежедневные резервные копии зашифрованы, их ключ хранится офлайн. Все соединения используют TLS. Прежняя инфраструктура (Supabase, AWS Ирландия) сохраняется только для чтения до её удаления не позднее 31 декабря 2026 г.</p>
 
     <h3>5.2 Меры безопасности</h3>
     <ul>
@@ -1661,10 +1710,11 @@
     <p>Пациентам не следует пересылать эти ссылки. Если ссылка могла стать доступной другому лицу, пациент может попросить свою клинику отозвать ее.</p>
 
     <h3>5.4 Международная передача</h3>
-    <p>Данные могут передаваться за пределы Турции или Европейской экономической зоны при их обработке нашими поставщиками инфраструктуры. Мы обеспечиваем надлежащие гарантии посредством:</p>
+    <p>Для клиник в Европейской экономической зоне, Великобритании или Швейцарии обработка данных компанией EDECA в Турции является международной передачей. Она обеспечивается нашим Соглашением об обработке данных (DPA) и Стандартными договорными положениями Европейской комиссии (Решение 2021/914, модуль 2), доступными на <a href="dpa.html">klirena.com/dpa</a>. Дальнейшая передача поставщикам из раздела 9 осуществляется только на условиях их соглашений об обработке данных, включающих Стандартные договорные положения или Рамочное соглашение ЕС–США о конфиденциальности данных.</p>
     <ul>
-      <li>Стандартных договорных положений (SCC) с Supabase и другими нашими поставщиками инфраструктуры</li>
-      <li>Шифрования данных при передаче и при хранении</li>
+      <li>Медицинские записи и фотографии пациентов хранятся только в Турции</li>
+      <li>Поставщики за пределами Турции получают лишь минимум данных, необходимый для их функции (раздел 9)</li>
+      <li>Шифрование при передаче и хранении</li>
     </ul>
 
     <h2>6. Хранение данных</h2>
@@ -1701,14 +1751,20 @@
     <p>Запросы на удаление данных пациентов следует направлять ответственному Пользователю-клинике. EDECA будет оказывать Пользователям-клиникам содействие в выполнении таких запросов. Это также относится к данным, которые пациент ввел через страницу онлайн-записи, анкету о состоянии здоровья или портал пациента.</p>
 
     <h2>9. Сторонние сервисы</h2>
-    <p>Мы используем следующих обработчиков, поддерживающих работу нашего сервиса:</p>
+    <p>Для предоставления сервиса мы используем следующих обработчиков (субобработчиков):</p>
     <ul>
-      <li><strong>Supabase</strong> (база данных, хранилище, аутентификация) - AWS ЕС / США - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong> (доставка транзакционных электронных писем) - ЕС / США - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong> (объектное хранилище R2 для зашифрованных резервных копий и подписанных документов о согласии) - по всему миру - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (Хостинг сервера, объектное хранилище и резервные копии; все данные, зашифрованные ключами, которые есть только у EDECA) - Турция (Стамбул); договорная сторона: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (Служебные письма: коды входа, ссылки на согласия) - США - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (Push-уведомления на устройства клиники; токен устройства и общий текст, без данных пациентов) - США - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (Защита страницы онлайн-записи от ботов; IP-адрес и технические данные браузера. Cloudflare также использует эти сигналы как самостоятельный оператор для улучшения Turnstile) - США / весь мир - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong> (Ассистент Klirena: только в платных тарифах, когда пользователь задаёт вопрос; вопрос и минимально необходимые для ответа данные – инициалы вместо имени пациента; без номеров документов, телефонов, фото и клинических заметок; не используется для обучения моделей) - США - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong> (хостинг веб-сайта klirena.com, включая страницы онлайн-записи и страницы для пациентов; получает технические данные запросов, такие как IP-адреса) - США - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Заявление GitHub о конфиденциальности</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, API сообщений Messenger и Instagram; только если клиника подключает эти каналы) - Ирландия / США - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (Управление подпиской клиники; без данных пациентов) - США - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (Прежняя инфраструктура, только для чтения до удаления не позднее 31 декабря 2026 г.) - ЕС (Ирландия) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>Самостоятельный оператор (не обработчик):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (Хостинг файлов сайта klirena.com. GitHub регистрирует IP-адреса посетителей в целях собственной безопасности как самостоятельный оператор. Данные, вводимые пациентами, отправляются напрямую на сервер Klirena в Турции) - США - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">заявление о конфиденциальности GitHub</a></li>
     </ul>
     <p>Эти обработчики по договору обязаны защищать Ваши данные и использовать их исключительно в целях, указанных нами.</p>
     <p>Когда Пользователь-клиника отправляет пациенту сообщение через WhatsApp или SMS, сообщение отправляется с собственного устройства и из собственной учетной записи Пользователя-клиники; на такую коммуникацию распространяются условия и политика конфиденциальности соответствующего поставщика услуг обмена сообщениями.</p>
@@ -1742,7 +1798,7 @@
 <div class="container lang-block" lang="ko" data-lang="ko" hidden>
 <p class="disclaimer">이 번역본은 편의를 위해 제공됩니다. 내용이 상충하는 경우 영어 원문이 우선합니다.</p>
 <h1>개인정보 처리방침</h1>
-    <p class="updated">최종 업데이트: 2026년 11월</p>
+    <p class="updated">최종 업데이트: 2026년 12월</p>
 
     <p>Klirena(Klirena)는 튀르키예 마니사주 아크히사르에 소재한 튀르키예 유한회사인 <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong>("EDECA" 또는 "당사")가 운영합니다. 본 서비스는 Atilla Cengiz, MD(설립자 겸 의료 책임자)가 대표하며 임상적으로 감독합니다. 본 개인정보 처리방침은 Klirena 모바일 애플리케이션, Klirena 웹 패널 및 본 서비스의 환자용 페이지(온라인 예약, 대기자 명단, 방문 전 건강 설문지, 예약 확인, 사진 공유 및 환자 포털)를 통해 처리되는 개인정보를 당사가 어떻게 수집, 이용, 저장 및 보호하는지 설명합니다.</p>
 
@@ -1851,7 +1907,7 @@
     <h2>5. 데이터 저장, 보안 및 국외 이전</h2>
 
     <h3>5.1 저장</h3>
-    <p>모든 데이터는 Supabase 인프라(주로 유럽에 위치한 AWS 서버)에 저장됩니다. 데이터는 저장 시(AES-256) 및 전송 시(TLS 1.3) 암호화됩니다.</p>
+    <p>2026년 12월 6일부터 모든 데이터는 Huawei Cloud 튀르키예-이스탄불 리전에 Klirena 전용으로 할당된 클라우드 서버에 저장됩니다. 디스크는 LUKS2로 암호화되며 키는 EDECA만 보유하므로 호스팅 업체는 저장된 데이터를 읽을 수 없습니다. 서명된 동의서는 개별적으로 추가 암호화(AES-256-GCM)되며 별도의 저장 공간에 두 번째 사본이 보관됩니다. 일일 백업은 암호화되며 그 키는 오프라인으로 보관됩니다. 모든 연결은 TLS를 사용합니다. 이전 인프라(Supabase, AWS 아일랜드)는 늦어도 2026년 12월 31일 삭제될 때까지 읽기 전용으로 유지됩니다.</p>
 
     <h3>5.2 보안 조치</h3>
     <ul>
@@ -1872,10 +1928,11 @@
     <p>환자는 이러한 링크를 다른 사람에게 전달해서는 안 됩니다. 링크가 다른 사람과 공유되었을 가능성이 있는 경우, 환자는 자신의 클리닉에 해당 링크의 취소를 요청할 수 있습니다.</p>
 
     <h3>5.4 국외 이전</h3>
-    <p>데이터는 당사의 인프라 제공업체가 처리하는 과정에서 튀르키예 또는 유럽경제지역(EEA) 외부로 이전될 수 있습니다. 당사는 다음을 통해 적절한 보호 조치를 보장합니다:</p>
+    <p>유럽경제지역, 영국 또는 스위스의 클리닉의 경우 튀르키예에서 EDECA가 수행하는 처리는 국제 이전에 해당합니다. 이는 당사의 데이터 처리 계약(DPA) 및 유럽연합 집행위원회의 표준계약조항(결정 2021/914, 모듈 2)에 의해 보호되며 <a href="dpa.html">klirena.com/dpa</a>에서 확인할 수 있습니다. 제9조의 제공업체로의 재이전은 표준계약조항 또는 EU-미국 데이터 프라이버시 프레임워크를 포함하는 해당 업체의 데이터 처리 조건에 따라서만 이루어집니다.</p>
     <ul>
-      <li>Supabase 및 당사의 기타 인프라 제공업체와 체결한 표준계약조항(SCC)</li>
-      <li>전송 중 및 저장 중인 데이터의 암호화</li>
+      <li>환자 기록과 사진은 튀르키예에만 저장됩니다</li>
+      <li>튀르키예 외부의 제공업체는 기능 수행에 필요한 최소한의 데이터만 받습니다(제9조)</li>
+      <li>전송 중 및 저장 시 암호화</li>
     </ul>
 
     <h2>6. 데이터 보존</h2>
@@ -1912,14 +1969,20 @@
     <p>환자 데이터 삭제 요청은 담당 클리닉 사용자에게 하여야 합니다. EDECA는 클리닉 사용자가 이러한 요청을 이행할 수 있도록 지원합니다. 이는 환자가 온라인 예약 페이지, 건강 설문지 또는 환자 포털을 통해 입력한 데이터에도 적용됩니다.</p>
 
     <h2>9. 제3자 서비스</h2>
-    <p>당사는 서비스를 지원하는 다음의 수탁처리자를 이용합니다:</p>
+    <p>당사는 서비스 제공을 위해 다음 처리자(하위 처리자)를 이용합니다:</p>
     <ul>
-      <li><strong>Supabase</strong>(데이터베이스, 스토리지, 인증) - AWS EU / 미국 - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong>(트랜잭션 이메일 발송) - EU / 미국 - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong>(암호화된 백업 및 서명된 동의서를 위한 R2 객체 스토리지) - 전 세계 - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (서버 호스팅, 객체 스토리지 및 백업; EDECA만 보유한 키로 암호화된 모든 데이터) - 튀르키예(이스탄불); 계약 당사자: Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (서비스 이메일: 로그인 코드, 동의서 링크) - 미국 - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (클리닉 기기로의 푸시 알림; 기기 토큰과 일반 문구, 환자 데이터 없음) - 미국 - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (온라인 예약 페이지의 봇 차단; IP 주소 및 브라우저 기술 데이터. Cloudflare는 Turnstile 개선을 위해 독립적인 관리자로서 이 신호를 이용하기도 합니다) - 미국 / 전 세계 - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong>(Klirena 어시스턴트: 유료 요금제에서 사용자가 질문할 때만; 질문과 답변에 필요한 최소한의 데이터 – 환자 이름 대신 이니셜, 신분증 번호·전화번호·사진·진료 메모는 전송하지 않음, 모델 학습에 사용되지 않음) - 미국 - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong>(온라인 예약 및 환자용 페이지를 포함한 klirena.com 웹사이트 호스팅, IP 주소 등 기술적 요청 데이터를 수신) - 미국 - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub 개인정보 보호정책</a></li>
       <li><strong>Meta Platforms</strong> (WhatsApp Business Platform, Messenger 및 Instagram 메시징 API, 클리닉이 해당 채널을 연결한 경우에만) - 아일랜드 / 미국 - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (클리닉 구독 관리; 환자 데이터 없음) - 미국 - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (이전 인프라, 늦어도 2026년 12월 31일 삭제 시까지 읽기 전용) - EU(아일랜드) - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>독립적인 관리자(처리자가 아님):</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (klirena.com 웹사이트 파일 호스팅. GitHub는 독립적인 관리자로서 자체 보안을 위해 방문자의 IP 주소를 기록합니다. 환자가 입력한 데이터는 튀르키예의 Klirena 서버로 직접 전송됩니다) - 미국 - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub 개인정보 처리방침</a></li>
     </ul>
     <p>이러한 수탁처리자는 계약에 따라 귀하의 데이터를 보호하고 당사가 지시한 목적으로만 이를 이용할 의무가 있습니다.</p>
     <p>클리닉 사용자가 WhatsApp 또는 SMS를 통해 환자에게 메시지를 보내는 경우, 해당 메시지는 클리닉 사용자 자신의 기기와 계정에서 발송되며, 그 통신에는 해당 메시징 서비스 제공업체의 약관 및 개인정보 처리방침이 적용됩니다.</p>
@@ -1953,7 +2016,7 @@
 <div class="container lang-block" lang="zh" data-lang="zh" hidden>
 <p class="disclaimer">本译文仅供参考。如有歧义，以英文版本为准。</p>
 <h1>隐私政策</h1>
-    <p class="updated">最后更新：2026年11月</p>
+    <p class="updated">最后更新：2026年12月</p>
 
     <p>Klirena（Klirena）由 <strong>EDECA Yazılım Ticaret ve Sanayi Limited Şirketi</strong>（以下简称“EDECA”或“我们”）运营，EDECA 是一家位于土耳其马尼萨省阿克希萨尔的土耳其有限责任公司。本服务由 Atilla Cengiz, MD（创始人兼医疗总监）代表并实施临床监督。本隐私政策说明我们如何收集、使用、存储和保护通过 Klirena 移动应用程序、Klirena 网页管理面板以及本服务面向患者的页面（在线预约、候补名单、就诊前健康问卷、预约确认、照片分享及患者门户）处理的个人数据。</p>
 
@@ -2062,7 +2125,7 @@
     <h2>5. 数据存储、安全及跨境传输</h2>
 
     <h3>5.1 存储</h3>
-    <p>所有数据均存储于 Supabase 基础设施（AWS 服务器，主要位于欧洲）。数据在静态存储时（AES-256）及传输过程中（TLS 1.3）均经过加密。</p>
+    <p>自2026年12月6日起，所有数据均存储在华为云土耳其-伊斯坦布尔区域内专供 Klirena 使用的云服务器上。磁盘采用 LUKS2 加密，密钥仅由 EDECA 持有，因此托管服务商无法读取所存储的数据。已签署的知情同意书另行逐份加密（AES-256-GCM），并在独立的存储空间保存第二份副本。每日备份均经加密，其密钥离线保存。所有连接均使用 TLS。原有基础设施（Supabase，AWS 爱尔兰）在最迟于2026年12月31日删除前保持只读。</p>
 
     <h3>5.2 安全措施</h3>
     <ul>
@@ -2083,10 +2146,11 @@
     <p>患者不应转发上述链接。如链接可能已被他人获取，患者可要求其诊所撤销该链接。</p>
 
     <h3>5.4 跨境传输</h3>
-    <p>在由我们的基础设施提供商处理时，数据可能被传输至土耳其或欧洲经济区以外。我们通过以下方式确保充分的保障措施：</p>
+    <p>对于位于欧洲经济区、英国或瑞士的诊所，EDECA 在土耳其进行的处理构成国际数据传输。该传输受我们的数据处理协议（DPA）及欧盟委员会标准合同条款（第2021/914号决定，模块二）保障，详见 <a href="dpa.html">klirena.com/dpa</a>。向第9节所列服务商的后续传输，仅依据其包含标准合同条款或欧盟-美国数据隐私框架的数据处理条款进行。</p>
     <ul>
-      <li>与 Supabase 及我们的其他基础设施提供商签订的标准合同条款（SCC）</li>
-      <li>对传输中及静态存储的数据进行加密</li>
+      <li>患者病历和照片仅存储在土耳其</li>
+      <li>土耳其境外的服务商仅接收其履行职能所需的最少数据（第9节）</li>
+      <li>传输和存储过程中的加密</li>
     </ul>
 
     <h2>6. 数据保留</h2>
@@ -2123,14 +2187,20 @@
     <p>患者数据删除请求应向负责的诊所用户提出。EDECA 将协助诊所用户履行此类请求。这同样适用于患者通过在线预约页面、健康问卷或患者门户录入的数据。</p>
 
     <h2>9. 第三方服务</h2>
-    <p>我们使用以下为我们的服务提供支持的数据处理者：</p>
+    <p>我们使用以下处理者（次级处理者）提供服务：</p>
     <ul>
-      <li><strong>Supabase</strong>（数据库、存储、身份验证）- AWS 欧盟 / 美国 - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
-      <li><strong>Resend</strong>（事务性电子邮件投递）- 欧盟 / 美国 - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
-      <li><strong>Cloudflare</strong>（用于加密备份及已签署知情同意文件的 R2 对象存储）- 全球 - <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">cloudflare.com/privacypolicy</a></li>
+      <li><strong>Huawei Cloud</strong> (服务器托管、对象存储和备份；所有数据均以仅由 EDECA 持有的密钥加密) - 土耳其（伊斯坦布尔）；签约主体：Sparkoo Technologies Singapore Pte. Ltd. - <a href="https://www.huaweicloud.com/intl/en-us/declaration/sa_prp.html" target="_blank">huaweicloud.com</a></li>
+      <li><strong>Resend</strong> (服务邮件：登录验证码、知情同意书链接) - 美国 - <a href="https://resend.com/legal" target="_blank">resend.com/legal</a></li>
+      <li><strong>Google Firebase Cloud Messaging</strong> (向诊所设备发送推送通知；设备令牌和通用文字，不含患者数据) - 美国 - <a href="https://firebase.google.com/support/privacy" target="_blank">firebase.google.com/support/privacy</a></li>
+      <li><strong>Cloudflare Turnstile</strong> (在线预约页面的防机器人保护；IP 地址和浏览器技术数据。Cloudflare 亦作为独立控制者使用这些信号改进 Turnstile) - 美国 / 全球 - <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank">cloudflare.com/turnstile-privacy-policy</a></li>
       <li><strong>Anthropic</strong>（Klirena 助手：仅限付费方案，在用户提问时使用；仅发送问题及回答所需的最少数据——以患者姓名首字母代替姓名，不发送身份证号、电话、照片或临床记录；不用于模型训练）- 美国 - <a href="https://www.anthropic.com/legal/privacy" target="_blank">anthropic.com/legal/privacy</a></li>
-      <li><strong>GitHub Pages</strong>（托管 klirena.com 网站，包括在线预约及患者页面；接收 IP 地址等技术请求数据）- 美国 - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub 隐私声明</a></li>
       <li><strong>Meta Platforms</strong> （WhatsApp Business Platform、Messenger 和 Instagram 消息 API；仅在诊所连接这些渠道时）- 爱尔兰 / 美国 - <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></li>
+      <li><strong>RevenueCat</strong> (诊所订阅管理；不含患者数据) - 美国 - <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></li>
+      <li><strong>Supabase / Cloudflare R2</strong> (原有基础设施，在最迟于2026年12月31日删除前保持只读) - 欧盟（爱尔兰） - <a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></li>
+    </ul>
+    <p>独立控制者（非处理者）：</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (托管 klirena.com 网站文件。GitHub 作为独立控制者，为自身安全记录访问者的 IP 地址。患者输入的数据直接发送至位于土耳其的 Klirena 服务器) - 美国 - <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub 隐私声明</a></li>
     </ul>
     <p>上述数据处理者受合同约束，须保护您的数据，并仅为我们指示的目的使用数据。</p>
     <p>诊所用户通过 WhatsApp 或短信向患者发送消息时，该消息系从诊所用户自己的设备和账户发出；该通信受相应消息服务提供商的条款及隐私政策约束。</p>

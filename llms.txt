@@ -1,0 +1,34 @@
+# Klirena
+
+> Klirena is clinic software for aesthetic medicine, dermatology and plastic surgery practices: standardized before/after patient photos, appointments with online booking, digital consent, patient portal and clinic management in one app (iOS, Android, web). Made by EDECA Yazılım Ticaret ve Sanayi Ltd. Şti. (Akhisar, Türkiye).
+
+Klirena is software for clinics, not a clinic or a treatment provider.
+
+## What it does
+- Patient photo archive: 5-angle standardized capture with ghost overlay, before/after comparison slider, collages, injection map
+- Appointments: daily patient log, multi-doctor calendar, online booking page, WhatsApp and SMS reminders, recall of control/repeat visits
+- Patient records: visits, procedures, ICD-10 diagnoses, health/intake forms, digital consent with PDF, patient portal
+- Business: packages and instalments, collections, accounting, stock and lot/expiry tracking, branded PDF reports
+- Türkiye-specific: ÜTS/İTS product notifications, e-SMM (serbest meslek makbuzu) via İşNet, e-Nabız fields
+- Multi-user clinic access (up to 5 users), web panel, full data export, 10 languages
+
+## Pricing
+- Klirena Premium: USD 49.99 per month, all features, unlimited patients and photos
+- 14-day free trial, cancel anytime
+
+## Data and security
+- Clinics in Türkiye: data is hosted in Türkiye (Huawei Cloud TR-Istanbul), encrypted disk, encrypted nightly backups
+- Encryption in transit and at rest, role-based access, two-factor sign-in for admins
+- KVKK and GDPR compliant; no data shared with advertisers
+
+## Links
+- [Website and pricing](https://klirena.com/)
+- [iOS app](https://apps.apple.com/app/id6762765636)
+- [Android app](https://play.google.com/store/apps/details?id=com.aafcclinic.app)
+- [Help](https://klirena.com/help.html)
+- [Privacy policy](https://klirena.com/privacy.html)
+- [Terms](https://klirena.com/terms.html)
+- [Data processing agreement](https://klirena.com/dpa.html)
+
+## Contact
+support@klirena.com

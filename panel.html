@@ -5144,7 +5144,9 @@ var REL_ITEMS=[
 ];
 // items with a 3rd field count only from that version on (older rounds keep their own list)
 function relVer(v){return String(v||'').split('.').map(function(n){return ('000'+(parseInt(n,10)||0)).slice(-3);}).join('.');}
-function relItems(x){return REL_ITEMS.filter(function(it){return !it[2]||relVer(x.version)>=relVer(it[2]);});}
+// from 1.2.17 on: a version-tagged item appears only in the round of that version (core items always);
+// rounds before 1.2.17 keep their original cumulative list (recorded results stay as they were)
+function relItems(x){var v=relVer(x.version),cum=v<relVer('1.2.17');return REL_ITEMS.filter(function(it){return !it[2]||(cum?v>=relVer(it[2]):v===relVer(it[2]));});}
 var relRuns=[],relOpen=null;
 async function onbLoad(){
   var box=document.getElementById('onbBox');if(!box)return;

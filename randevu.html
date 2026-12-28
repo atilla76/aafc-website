@@ -221,43 +221,42 @@ if (document.documentElement.classList.contains('embed') && window.parent !== wi
   new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
 }
 
-// Bot protection: booking and waitlist go through the booking-submit function, which checks a Cloudflare
-// Turnstile token (invisible unless Cloudflare wants an interaction). TS_KEY is the public site key.
-const TS_KEY = '0x4AAAAAAGQjZePIzclWJ4D4';
-let tsId = null, tsWait = null;
-function tsLoad() {
-  if (!TS_KEY || window.turnstile) return Promise.resolve();
-  if (!tsLoad.p) tsLoad.p = new Promise((res) => { const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
-  return tsLoad.p;
+// Bot protection without a third party (GR-2026-182; replaces the earlier captcha service): booking-submit hands out
+// a signed proof-of-work challenge; the browser finds the number n with SHA-256(salt + n) == challenge in the
+// background while the form is filled in, and sends the solution with the booking. Each solution is used once.
+let powP = null;
+async function powSolve() {
+  const r = await fetch(`${SU}/functions/v1/booking-submit`, { headers: { apikey: SK, Authorization: `Bearer ${SK}` } });
+  if (!r.ok) throw new Error('pow ' + r.status);
+  const c = await r.json();
+  const enc = new TextEncoder();
+  for (let n = 0; n <= c.maxnumber; n++) {
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(c.salt + n)));
+    let x = ''; for (const b of h) x += b.toString(16).padStart(2, '0');
+    if (x === c.challenge) return { salt: c.salt, number: n, challenge: c.challenge, signature: c.signature, exp: Number(c.salt.split('?e=')[1] || 0) };
+  }
+  throw new Error('pow unsolved');
 }
-async function tsToken() {
-  if (!TS_KEY) return null;
-  await tsLoad();
-  if (!window.turnstile) return null;
-  return new Promise((res) => {
-    let done = false;
-    tsWait = (t) => { if (!done) { done = true; res(t || null); } };
-    if (tsId === null) {
-      const box = document.createElement('div'); box.id = 'tsbox'; box.style.cssText = 'display:flex;justify-content:center;margin:12px 0';
-      document.body.appendChild(box);
-      tsId = window.turnstile.render(box, { sitekey: TS_KEY, appearance: 'interaction-only', execution: 'execute', language: LC,
-        callback: (t) => tsWait && tsWait(t), 'error-callback': () => tsWait && tsWait(null) });
-    } else window.turnstile.reset(tsId);
-    window.turnstile.execute(tsId);
-    setTimeout(() => tsWait && tsWait(null), 60000);
-  });
+function powPrefetch() { powP = powSolve().catch(() => null); }
+async function powTake() {
+  let p = powP ? await powP : null;
+  if (!p || p.exp * 1000 < Date.now() + 60000) p = await powSolve().catch(() => null);
+  powPrefetch();   // fresh one for a possible second submit (e.g. waitlist)
+  return p;
 }
 async function submit(fn, args) {
-  const token = await tsToken();
+  const pow = await powTake();
+  if (!pow) return { error: 'captcha' };
+  const { exp: _exp, ...sol } = pow;
   const r = await fetch(`${SU}/functions/v1/booking-submit`, {
     method: 'POST',
     headers: { apikey: SK, Authorization: `Bearer ${SK}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fn, args, token }),
+    body: JSON.stringify({ fn, args, pow: sol }),
   });
   if (!r.ok && r.status !== 400) throw new Error('http ' + r.status);
   return r.json();
 }
-tsLoad();
+powPrefetch();
 async function rpc(fn, body) {
   const r = await fetch(`${SU}/rest/v1/rpc/${fn}`, {
     method: 'POST',

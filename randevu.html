@@ -223,6 +223,7 @@ async function pickDoctor(id) {
   st.days = await rpc('booking_days', { p_slug: slug, p_service: st.service.name, ...drArg() }).catch(() => []);
   if (st.days.length) await pickDate(st.days[0], true);
   render();
+  if (!silent) showOutcome('.s2', false);
 }
 const locale = LOCALES[LC];
 document.documentElement.lang = LC;
@@ -304,6 +305,7 @@ async function pickService(i, silent) {
   st.days = await rpc('booking_days', { p_slug: slug, p_service: st.service.name, ...drArg() }).catch(() => []);
   if (st.days.length) await pickDate(st.days[0], true);
   render();
+  if (!silent) showOutcome('.s2', false);
 }
 
 async function pickDate(d, silent) {
@@ -313,25 +315,24 @@ async function pickDate(d, silent) {
   if (!silent) render();
 }
 
-function pickTime(t) { st.time = t; st.err = ''; render(); setTimeout(() => document.getElementById('nm')?.focus(), 50); }
+function pickTime(t) { st.time = t; st.err = ''; render(); showOutcome('.s3', false); setTimeout(() => document.getElementById('nm')?.focus({ preventScroll: true }), 700); }
 
-// after a submit the page is re-rendered; bring the outcome (confirmation, waiting-list note or error) into view
-// (P-2026-38 rev.2) Bring the outcome into view after a submit. On a clinic's own website the page runs inside an
-// iframe that is as tall as its content, so scrolling inside it does nothing – the parent page has to scroll:
-// we send the card's position with the usual height message (embed snippet handles "top"), and also ask the
-// browser to scroll every ancestor (scrollIntoView). Directly opened page: scroll the window.
-function showOutcome(sel) {
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+// Bring the next step / the outcome into view (P-2026-38 rev.3). On a clinic's own website the page runs inside an
+// iframe as tall as its content, so the PARENT page has to scroll: we send the target's position with the usual
+// height message (embed snippet scrolls, minus its fixed header) and also ask the browser to scroll the ancestors
+// (scrollIntoView – works with older snippets). Directly opened page: scroll the window.
+function showOutcome(sel, blur = true) {
+  if (blur && document.activeElement && document.activeElement.blur) document.activeElement.blur();
   setTimeout(() => {
     const el = document.querySelector(sel); if (!el) return;
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12);
     if (window.parent !== window) {
+      try { el.scrollIntoView({ block: 'start' }); } catch (_) {}
       try { window.parent.postMessage({ aafcBooking: slug, h: Math.ceil(document.body.getBoundingClientRect().height), top }, '*'); } catch (_) {}
-      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
     } else {
       window.scrollTo({ top, behavior: 'smooth' });
     }
-  }, 300);
+  }, blur ? 300 : 60);
 }
 
 async function doBook(ev) {
@@ -477,7 +478,7 @@ function render(keepForm) {
       ${svcs.length > 1 ? `<span class="chg" onclick="st.service=null;st.result=null;render()">${L.change}</span>` : ''}</div></div>`;
 
     // 2) date + time
-    h += `<div class="card"><div class="step">2 · ${L.date}</div>`;
+    h += `<div class="card s2"><div class="step">2 · ${L.date}</div>`;
     if (hasDr()) {
       h += `<div class="sub" style="margin:0 0 6px">${DR[0]}</div><div class="drs">${[{ id: null, name: DR[1] }, ...st.info.practitioners].map((p) =>
         `<button class="dr ${(st.prac || null) === p.id ? 'sel' : ''}" onclick="pickDoctor(${p.id ? `'${p.id}'` : 'null'})">${p.color ? `<i style="background:${esc(p.color)}"></i>` : ''}<span>${esc(p.name)}</span>${p.title ? `<small>${esc(p.title)}</small>` : ''}</button>`).join('')}</div>`;
@@ -493,10 +494,10 @@ function render(keepForm) {
       else h += `<div class="times">${st.times.map((t) => `<button class="time ${t === st.time ? 'sel' : ''}" onclick="pickTime('${t}')">${t}</button>`).join('')}</div>`;
     }
     if (!st.wl && !st.wlDone && st.days !== null && st.times !== null)
-      h += `<div class="muted" style="padding-bottom:0"><a href="#" style="color:var(--goldlt)" onclick="st.wl=true;st.time=null;render();return false">${W.cta}</a></div>`;
+      h += `<div class="muted" style="padding-bottom:0"><a href="#" style="color:var(--goldlt)" onclick="st.wl=true;st.time=null;render();showOutcome('.wlf',false);return false">${W.cta}</a></div>`;
     h += `</div>`;
     if (st.wl) {
-      h += `<div class="card"><div class="step"><span>${W.title}</span><span class="chg" onclick="st.wl=false;render()">✕</span></div>
+      h += `<div class="card wlf"><div class="step"><span>${W.title}</span><span class="chg" onclick="st.wl=false;render()">✕</span></div>
         ${st.date ? `<div class="sub" style="margin-top:0">${esc(W.sub(longDate(st.date)))}</div>` : ''}
         ${hasDr() && st.prac ? `<div class="sub" style="margin-top:0">${DR[0]}: <b style="color:var(--cream)">${esc((st.info.practitioners.find((p) => p.id === st.prac) || {}).name || '')}</b></div>` : ''}
         <form onsubmit="doWait(event)" autocomplete="on">
@@ -513,7 +514,7 @@ function render(keepForm) {
 
     // 3) details
     if (st.time) {
-      h += `<div class="card"><div class="step">3 · ${L.info}</div>
+      h += `<div class="card s3"><div class="step">3 · ${L.info}</div>
         <div class="sum"><div>${esc(longDate(st.date))} · <b>${esc(st.time)}</b></div></div>
         <form onsubmit="doBook(event)" autocomplete="on">
           <input class="hp" name="website" tabindex="-1" autocomplete="off">

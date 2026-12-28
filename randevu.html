@@ -316,15 +316,21 @@ async function pickDate(d, silent) {
 function pickTime(t) { st.time = t; st.err = ''; render(); setTimeout(() => document.getElementById('nm')?.focus(), 50); }
 
 // after a submit the page is re-rendered; bring the outcome (confirmation, waiting-list note or error) into view
-// (P-2026-38 rev.: the confirmation card is taller than a phone screen, so "center" showed its lower half; and the
-//  closing on-screen keyboard moved the page again. Now: close the keyboard, wait for the layout, then put the
-//  top of the card just under the top edge.)
+// (P-2026-38 rev.2) Bring the outcome into view after a submit. On a clinic's own website the page runs inside an
+// iframe that is as tall as its content, so scrolling inside it does nothing – the parent page has to scroll:
+// we send the card's position with the usual height message (embed snippet handles "top"), and also ask the
+// browser to scroll every ancestor (scrollIntoView). Directly opened page: scroll the window.
 function showOutcome(sel) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   setTimeout(() => {
     const el = document.querySelector(sel); if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 12);
+    if (window.parent !== window) {
+      try { window.parent.postMessage({ aafcBooking: slug, h: Math.ceil(document.body.getBoundingClientRect().height), top }, '*'); } catch (_) {}
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+    } else {
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   }, 300);
 }
 
@@ -433,6 +439,12 @@ function render(keepForm) {
     ${i.address ? `<div class="sub">${esc(i.address)}</div>` : ''}
     ${i.intro ? `<div class="intro">${esc(i.intro)}</div>` : ''}`;
 
+  if (st.wlDone) {
+    h += `<div class="card ok wl-done"><div class="tick">✓</div><h1 style="font-size:20px">${W.title}</h1>
+      <div class="sub" style="margin-top:10px;font-size:15px">${W.done}</div></div>`;
+    app.innerHTML = h + foot();
+    return;
+  }
   if (st.result) {
     const r = st.result;
     h += `<div class="card ok"><div class="tick">✓</div><h1 style="font-size:20px">${L.done}</h1>
@@ -483,8 +495,7 @@ function render(keepForm) {
     if (!st.wl && !st.wlDone && st.days !== null && st.times !== null)
       h += `<div class="muted" style="padding-bottom:0"><a href="#" style="color:var(--goldlt)" onclick="st.wl=true;st.time=null;render();return false">${W.cta}</a></div>`;
     h += `</div>`;
-    if (st.wlDone) h += `<div class="card wl-done"><div class="muted" style="color:var(--green)">✓ ${W.done}</div></div>`;
-    else if (st.wl) {
+    if (st.wl) {
       h += `<div class="card"><div class="step"><span>${W.title}</span><span class="chg" onclick="st.wl=false;render()">✕</span></div>
         ${st.date ? `<div class="sub" style="margin-top:0">${esc(W.sub(longDate(st.date)))}</div>` : ''}
         ${hasDr() && st.prac ? `<div class="sub" style="margin-top:0">${DR[0]}: <b style="color:var(--cream)">${esc((st.info.practitioners.find((p) => p.id === st.prac) || {}).name || '')}</b></div>` : ''}

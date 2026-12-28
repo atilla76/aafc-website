@@ -162,6 +162,20 @@ const ZH = mk({ title: '在线预约', service: '选择服务', date: '日期和
   notFound: '未找到该预约页面或已关闭。', errors: { name: '请输入姓名。', phone: '请输入有效的电话号码。', taken: '该时间刚被预约，请选择其他时间。',
     limit: '尝试次数过多，请致电诊所。', captcha: '安全验证未完成，请刷新页面后重试。', generic: '出现问题，请重试。' },
   waMsg: (n, s, d, t) => `您好，我已为 ${n} 在线预约 ${d} ${t} 的「${s}」。`, call: '致电', kvkk: '您的信息仅为本次预约提供给诊所。' });
+// GR-2026-183: link to the appointment's own page (klirena.com/r) to confirm or cancel later
+const MNG = {
+  tr: ['Randevumu yönet / iptal et', 'Bu bağlantıyı saklayın: randevunuzu teyit etmek ya da iptal etmek için kullanabilirsiniz. Takvime eklerseniz bağlantı da eklenir.'],
+  en: ['Manage / cancel my appointment', 'Keep this link: you can use it to confirm or cancel your appointment. It is also added to your calendar entry.'],
+  de: ['Termin verwalten / absagen', 'Bewahren Sie diesen Link auf: damit können Sie Ihren Termin bestätigen oder absagen. Er wird auch in den Kalendereintrag übernommen.'],
+  es: ['Gestionar / cancelar mi cita', 'Guarde este enlace: puede usarlo para confirmar o cancelar su cita. También se añade al evento del calendario.'],
+  fr: ['Gérer / annuler mon rendez-vous', 'Conservez ce lien : il vous permet de confirmer ou d’annuler votre rendez-vous. Il est aussi ajouté à l’événement du calendrier.'],
+  it: ['Gestisci / annulla l’appuntamento', 'Conserva questo link: puoi usarlo per confermare o annullare l’appuntamento. Viene aggiunto anche all’evento del calendario.'],
+  pt: ['Gerir / cancelar a minha consulta', 'Guarde este link: pode usá-lo para confirmar ou cancelar a consulta. Também é adicionado ao evento do calendário.'],
+  ru: ['Управлять записью / отменить', 'Сохраните эту ссылку: по ней можно подтвердить или отменить запись. Она также добавляется в событие календаря.'],
+  ko: ['예약 관리 / 취소', '이 링크를 보관하세요. 예약을 확인하거나 취소할 때 사용할 수 있습니다. 캘린더 일정에도 함께 추가됩니다.'],
+  zh: ['管理 / 取消预约', '请保存此链接：可用于确认或取消预约。添加到日历时也会一并保存。'],
+};
+const mngUrl = () => st.result && st.result.manage ? `https://klirena.com/r?t=${encodeURIComponent(st.result.manage)}&lang=${LC}` : '';
 const FORM_CTA = {
   tr: ['Ön bilgi formunu doldurun', 'Muayeneden önce 2 dakikalık sağlık formunu doldurursanız işleminiz daha hızlı ve güvenli olur.', 'Formu doldur'],
   en: ['Fill in the health form', 'Completing the 2-minute health form before your visit makes your treatment faster and safer.', 'Fill in the form'],
@@ -358,7 +372,7 @@ function icsHref() {
   const end = `${endD.getFullYear()}${p(endD.getMonth() + 1)}${p(endD.getDate())}T${p(endD.getHours())}${p(endD.getMinutes())}00`;
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Klirena//Booking//TR', 'BEGIN:VEVENT', `UID:${r.id}@aafclinic.com`,
     `DTSTART:${start}`, `DTEND:${end}`, `SUMMARY:${st.service.name} - ${i.name || ''}`,
-    `LOCATION:${(i.address || '').replace(/\n/g, ' ')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    `LOCATION:${(i.address || '').replace(/\n/g, ' ')}`, ...(mngUrl() ? [`DESCRIPTION:${(MNG[LC] || MNG.en)[0]}: ${mngUrl()}`, `URL:${mngUrl()}`] : []), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 }
 
@@ -420,6 +434,8 @@ function render(keepForm) {
       <div class="sub" style="margin-top:10px">${L.doneSub}</div>
       ${i.phone ? `<a class="btn wa" style="display:block;text-decoration:none" href="${waHref()}" target="_blank" rel="noopener">${L.wa}</a>` : ''}
       <a class="btn ghost" style="display:block;text-decoration:none" href="${icsHref()}" download="randevu.ics">${L.cal}</a>
+      ${mngUrl() ? `<a class="btn ghost" style="display:block;text-decoration:none" href="${mngUrl()}">${(MNG[LC] || MNG.en)[0]}</a>
+      <div class="sub" style="margin-top:8px;font-size:13px">${(MNG[LC] || MNG.en)[1]}</div>` : ''}
       </div>`;
     if (r.intake) {
       const c = FORM_CTA[LC] || FORM_CTA.en, q = new URLSearchParams(location.search);

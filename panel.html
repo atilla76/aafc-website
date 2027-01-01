@@ -387,6 +387,7 @@ select option,select optgroup{background:#1C1929;color:#F5F1EB}
     <button class="tab" data-tab="finance" onclick="switchTab('finance')">ACCOUNTING</button>
     <button class="tab" data-tab="settings" onclick="switchTab('settings')">SETTINGS</button>
     <button class="tab" data-tab="rel" id="tabRel" style="display:none" onclick="switchTab('rel')">SÜRÜM TESTİ</button>
+    <button class="tab" data-tab="ann" id="tabAnn" style="display:none" onclick="switchTab('ann')">DUYURU</button>
     <button class="tab" data-tab="onb" id="tabOnb" style="display:none" onclick="switchTab('onb')">KARŞILAMA</button>
     <a class="tab" href="help.html" target="_blank" style="text-decoration:none">HELP</a>
     <button class="tab" id="tabOut" style="margin-left:auto;color:#E07A6A" onclick="doLogout()" title="">SIGN OUT</button>
@@ -919,6 +920,22 @@ select option,select optgroup{background:#1C1929;color:#F5F1EB}
       <div id="relBox"></div>
     </div>
   </div>
+  <div class="tcontent" id="tab-ann" style="flex-direction:column">
+    <div class="tab-content">
+      <div class="tab-head">
+        <div><h2>Duyuru</h2><div class="sub">Tüm Klirena kullanıcılarına anlık bildirim (ör. yeni yıl, bayram, yeni özellik). Metni Türkçe yaz, 10 dile çevrilir; göndermeden önce her dili görüp düzeltebilirsin. Hasta bilgisi yazma.</div></div>
+      </div>
+      <div class="imp-step">
+        <div class="bk-row"><input class="bk-in" id="annTitle" maxlength="50" placeholder="Başlık (ör. Mutlu 2027!)" style="width:100%"></div>
+        <div class="bk-row"><textarea class="bk-in" id="annBody" maxlength="160" rows="2" placeholder="Metin (en çok 160 karakter)" style="width:100%"></textarea></div>
+        <div class="bk-row"><label style="font-size:14px">Kime <select class="bk-in" id="annAud" onchange="annCount()"><option value="all">Tüm kullanıcılar</option><option value="admins">Yalnız klinik yöneticileri</option></select></label><span class="hint" id="annDev" style="margin:0"></span></div>
+        <div class="bk-row"><label style="font-size:14px">Ne zaman <select class="bk-in" id="annWhen" onchange="document.getElementById('annAt').style.display=this.value==='at'?'':'none'"><option value="now">Hemen</option><option value="at">İleri bir zaman</option></select></label><input class="bk-in" type="datetime-local" id="annAt" style="display:none"></div>
+        <div class="bk-row"><button class="bimp2" onclick="annTranslate()">Çevir ve önizle</button><span id="annMsg" class="hint" style="margin:0"></span></div>
+        <div id="annPrev"></div>
+      </div>
+      <div class="imp-step"><h3>Gönderilenler ve planlananlar</h3><div id="annList"></div></div>
+    </div>
+  </div>
   <div class="tcontent" id="tab-onb" style="flex-direction:column">
     <div class="tab-content">
       <div class="tab-head">
@@ -1094,7 +1111,7 @@ async function showApp(user){
   var ur=await db.from('users').select('clinic_id').eq('auth_id',user.id).single();
   if(!ur.data){alert('User not found');return;}
   cid=ur.data.clinic_id;
-  db.rpc('is_edeca_staff').then(function(r){['tabRel','tabOnb'].forEach(function(id){var b=document.getElementById(id);if(b)b.style.display=r.data===true?'':'none';});});
+  db.rpc('is_edeca_staff').then(function(r){['tabRel','tabAnn','tabOnb'].forEach(function(id){var b=document.getElementById(id);if(b)b.style.display=r.data===true?'':'none';});});
   var cr=await db.from('clinic').select('*').eq('id',cid).single();
   trkLoad();
   msgInit();
@@ -1124,6 +1141,7 @@ function switchTab(name){
   if(name==='msg')msgLoad();
   if(name==='rel')relLoad();
   if(name==='onb')onbLoad();
+  if(name==='ann')annLoad();
   if(name==='finance')fnLoad();
   if(name==='recall')rcLoad();
   if(name==='settings')setLoad();
@@ -5153,6 +5171,43 @@ function relVer(v){return String(v||'').split('.').map(function(n){return ('000'
 // rounds before 1.2.17 keep their original cumulative list (recorded results stay as they were)
 function relItems(x){var v=relVer(x.version),cum=v<relVer('1.2.17');return REL_ITEMS.filter(function(it){return !it[2]||(cum?v>=relVer(it[2]):v===relVer(it[2]));});}
 var relRuns=[],relOpen=null;
+var ANN_L={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',pt:'Português',ru:'Русский',ko:'한국어',zh:'中文'};
+async function annLoad(){annCount();annList();}
+async function annCount(){var el=document.getElementById('annDev');if(!el)return;el.textContent='';
+  var r=await db.functions.invoke('push-broadcast',{body:{count:document.getElementById('annAud').value}});
+  if(r.data&&r.data.devices!=null)el.textContent=r.data.devices+' cihaz';}
+async function annTranslate(){
+  var t=document.getElementById('annTitle').value.trim(),b=document.getElementById('annBody').value.trim(),m=document.getElementById('annMsg');
+  if(!t||!b){m.textContent='Başlık ve metin gerekli.';return;}
+  m.textContent='Çevriliyor…';document.getElementById('annPrev').innerHTML='';
+  var r=await db.functions.invoke('push-broadcast',{body:{translate:{title:t,body:b}}});
+  if(r.error||!r.data||!r.data.texts){m.textContent='Çeviri olmadı: '+((r.data&&r.data.error)||(r.error&&r.error.message)||'');return;}
+  m.textContent='Her dili kontrol et, gerekirse düzelt.';
+  var x=r.data.texts;
+  document.getElementById('annPrev').innerHTML='<div class="imp-wrap" style="max-height:none"><table class="fmt"><tr><th>Dil</th><th>Başlık</th><th>Metin</th></tr>'+
+    Object.keys(ANN_L).map(function(l){var v=x[l]||[t,b];return '<tr><td>'+ANN_L[l]+'</td><td><input class="bk-in ann-t" data-l="'+l+'" maxlength="80" style="width:100%" value="'+mxE(v[0])+'"></td><td><textarea class="bk-in ann-b" data-l="'+l+'" maxlength="240" rows="2" style="width:100%">'+mxE(v[1])+'</textarea></td></tr>';}).join('')+
+    '</table></div><div class="bk-row"><button class="bimp2" onclick="annSend()">Onayla ve gönder / planla</button></div>';}
+async function annSend(){
+  var texts={},m=document.getElementById('annMsg');
+  document.querySelectorAll('.ann-t').forEach(function(i){texts[i.dataset.l]=[i.value.trim(),''];});
+  document.querySelectorAll('.ann-b').forEach(function(i){texts[i.dataset.l][1]=i.value.trim();});
+  if(Object.keys(texts).some(function(l){return !texts[l][0]||!texts[l][1];})){m.textContent='Boş dil var.';return;}
+  var aud=document.getElementById('annAud').value,when=document.getElementById('annWhen').value,at=new Date();
+  if(when==='at'){var v=document.getElementById('annAt').value;if(!v){m.textContent='Tarih ve saat seç.';return;}at=new Date(v);if(at<new Date()){m.textContent='Geçmiş bir zaman seçildi.';return;}}
+  var dev=document.getElementById('annDev').textContent;
+  if(!confirm((when==='at'?at.toLocaleString('tr-TR')+' tarihinde':'ŞİMDİ')+' '+(aud==='admins'?'klinik yöneticilerine':'tüm kullanıcılara')+' ('+dev+') gönderilsin mi?\n\n'+texts.tr[0]+' – '+texts.tr[1]))return;
+  var r=await db.from('push_broadcasts').insert({texts:texts,audience:aud,send_at:at.toISOString()});
+  if(r.error){m.textContent='Kaydedilemedi: '+r.error.message;return;}
+  m.textContent=when==='at'?'Planlandı.':'Gönderiliyor (1 dakika içinde).';
+  document.getElementById('annPrev').innerHTML='';document.getElementById('annTitle').value='';document.getElementById('annBody').value='';annList();}
+async function annCancel(id){if(!confirm('Planlanan duyuru iptal edilsin mi?'))return;
+  await db.from('push_broadcasts').update({status:'cancelled'}).eq('id',id).eq('status','scheduled');annList();}
+async function annList(){var box=document.getElementById('annList');if(!box)return;
+  var r=await db.from('push_broadcasts').select('id,texts,audience,send_at,status,sent,failed,error').order('send_at',{ascending:false}).limit(30);
+  if(r.error){box.innerHTML=mxE(r.error.message);return;}
+  var st={scheduled:'Planlandı',sending:'Gönderiliyor',sent:'Gönderildi',cancelled:'İptal',failed:'Hata'};
+  box.innerHTML=(r.data||[]).length?'<div class="imp-wrap" style="max-height:none"><table class="fmt"><tr><th>Zaman</th><th>Duyuru</th><th>Kime</th><th>Durum</th><th></th></tr>'+
+    r.data.map(function(x){var tr=(x.texts&&(x.texts.tr||x.texts.en))||['',''];return '<tr><td>'+mxE(new Date(x.send_at).toLocaleString('tr-TR'))+'</td><td><b>'+mxE(tr[0])+'</b><br>'+mxE(tr[1])+'</td><td>'+(x.audience==='admins'?'Yöneticiler':'Tümü')+'</td><td>'+st[x.status]+(x.status==='sent'?' · '+(x.sent||0)+' cihaz'+(x.failed?' ('+x.failed+' hata)':''):'')+(x.error?' · '+mxE(x.error):'')+'</td><td>'+(x.status==='scheduled'?'<button class="bimp2" onclick="annCancel(\''+x.id+'\')">İptal</button>':'')+'</td></tr>';}).join('')+'</table></div>':'<span class="hint">Henüz duyuru yok.</span>';}
 async function onbLoad(){
   var box=document.getElementById('onbBox');if(!box)return;
   var r=await db.rpc('get_onboarding_status');

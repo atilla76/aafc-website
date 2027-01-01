@@ -5597,7 +5597,7 @@ async function trkLoad(){
   var pill=function(on,ok,t){return '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:13px;font-weight:600;background:rgba('+(on?'58,176,106':'224,85,85')+',.12);color:'+(on?'#3AB06A':'#E07A6A')+'">'+(on?'● ':'○ ')+t+' — '+(on?'Açık':(ok?'Kapalı':'Kurulmadı'))+'</span>';};
   var head='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">'+pill(trkCfg.uts_enabled,trkCfg.has_uts_token,'ÜTS')+pill(trkCfg.its_enabled,trkCfg.has_its_password,'İTS')+'</div>';
   var todo=[];
-  if(!trkCfg.uts_enabled)todo.push(trkCfg.has_uts_token?'ÜTS token kayıtlı ama gönderim kapalı: Ayarlar → “ÜTS bildirimlerini gönder”i işaretleyin.':'ÜTS sistem token girilmedi (ÜTS → Kullanıcı → Sistem Kullanıcısı Tanımlama, izinli IP 185.92.0.252).');
+  if(!trkCfg.uts_enabled)todo.push(trkCfg.has_uts_token?'ÜTS token kayıtlı ama gönderim kapalı: Ayarlar → “ÜTS bildirimlerini gönder”i işaretleyin.':'ÜTS sistem token girilmedi (ÜTS → Kullanıcı → Sistem Kullanıcısı Tanımlama, izinli IP 213.250.131.127).');
   if(!trkCfg.its_enabled)todo.push(trkCfg.has_its_password?'İTS bilgileri kayıtlı ama gönderim kapalı: Ayarlar → “İTS bildirimlerini gönder”i işaretleyin.':'İTS kullanıcı adı ve şifresi girilmedi. Botoks gibi ilaçların mal alım ve sarf bildirimleri bekliyor.');
   if(todo.length)head+='<div class="imp-step" style="border-color:rgba(184,154,106,.45)"><h3 style="color:#B89A6A">Hatırlatma</h3>'+todo.map(function(t){return '<div style="font-size:13px;margin:4px 0">• '+mxE(t)+'</div>';}).join('')+'</div>';
   var tab=function(k,t,n){var on=trkFilt===k,red=k==='error'&&n>0;return '<button class="bimp2" style="padding:6px 14px;'+(on?'background:'+(red?'#E05555':'#B89A6A')+';color:#1C1929;border-color:transparent;font-weight:600':(red?'color:#E07A6A;border-color:rgba(224,85,85,.5)':''))+'" onclick="trkSet(\''+k+'\')">'+mxE(t)+(n!=null?' '+n:'')+'</button>';};
@@ -5634,7 +5634,7 @@ function trkOpen(){
   var b=lbl(mxTr('Environment','Ortam'))+'<select class="mi" id="trkEnv"><option value="test"'+(c.env!=='live'?' selected':'')+'>'+mxE(mxTr('Test (nothing is recorded for real)','Test (gerçek kayda bir şey gitmez)'))+'</option><option value="live"'+(c.env==='live'?' selected':'')+'>'+mxE(mxTr('Live','Gerçek ortam'))+'</option></select>'+
     sec('ÜTS — '+mxE(mxTr('medical devices','tıbbi cihaz')))+chk('trkUtsOn',c.uts_enabled,mxTr('Send ÜTS notifications','ÜTS bildirimlerini gönder'))+
     lbl(mxTr('System token (ÜTS → User → System user definitions)','Sistem token (ÜTS → Kullanıcı → Sistem Kullanıcısı Tanımlama)'))+'<input class="mi" id="trkUtsTok" type="password" autocomplete="off" placeholder="'+mxE(c.has_uts_token?saved:'')+'">'+
-    '<div style="font-size:11.5px;color:rgba(245,241,235,.5);margin:-6px 0 6px">'+mxE(mxTr('Allowed IP for the token: 185.92.0.252','Token için izinli IP: 185.92.0.252'))+'</div>'+
+    '<div style="font-size:11.5px;color:rgba(245,241,235,.5);margin:-6px 0 6px">'+mxE(mxTr('Allowed IP for the token: 213.250.131.127','Token için izinli IP: 213.250.131.127'))+'</div>'+
     sec('İTS — '+mxE(mxTr('drugs','ilaç')))+chk('trkItsOn',c.its_enabled,mxTr('Send İTS notifications','İTS bildirimlerini gönder'))+
     lbl('GLN')+'<input class="mi" id="trkGln" inputmode="numeric" value="'+mxE(c.its_gln||'')+'">'+
     lbl(mxTr('İTS user name','İTS kullanıcı adı'))+'<input class="mi" id="trkUser" autocomplete="off" value="'+mxE(c.its_username||'')+'">'+

@@ -46,10 +46,27 @@ Ayarlar > Kullanıcılar > Kullanıcı Ekle ile e-posta ve rol seçerek ekip ark
 |---|---|
 | Yönetici | Her şey: muhasebe, e-SMM, kullanıcılar, ayarlar |
 | Kullanıcı (asistan, doktor) | Hastalar, vizitler, fotoğraflar, randevular, onamlar; muhasebeyi görmez |
+| Kullanıcı + tahsilat yetkisi | Kullanıcının gördükleri ve açtığı vizitin ücret kartı: ücreti girer, tahsil eder, makbuz keser. Aylık toplamları, diğer hastaların ödemelerini ve muhasebeyi görmez |
+
+Ana ekrandaki **Bu ay brüt gelir** (ayın toplam tahsilatı) yalnız yöneticide görünür.
 
 ### Dil
 
 Ayarlar > Dil'den 10 dil arasından seçin. Hastaya giden mesajlar, onam sayfaları, randevu sayfası ve hasta portalı da bu dilde hazırlanır.
+
+### Bildirimler
+
+Uygulama telefonunuza şu bildirimleri gönderir:
+
+- **Yeni mesaj:** Mesajlar bağlıysa hastadan yeni mesaj gelince. Bildirimde hasta adı ve mesaj metni yer almaz, yalnız okunmamış mesaj sayısı yazar.
+- **Klirena duyuruları:** yeni özellikler ve önemli bilgiler (seyrek).
+- **Günlük ipuçları:** kliniğinizin henüz kullanmadığı özellikler hakkında günde en fazla bir kısa ipucu. Dokununca ilgili ekran ve adım adım anlatım açılır. Ayarlar > Bildirimler > Günlük ipuçları'ndan kapatılır.
+
+Bildirimleri tamamen kapatmak için telefonun Ayarlar > Bildirimler > Klirena bölümünü kullanın.
+
+### Klirena Asistan
+
+Ana ekrandaki Kısayollar bölümünde **Klirena Asistan** kartına dokunup kliniğiniz ve Klirena hakkında soru sorun: "Bugün kaç randevum var?", "Bu lot hangi hastalara yapıldı?", "ÜTS bildirimim neden gitmedi?", "Online randevuyu nasıl açarım?". Asistan yalnız okur, kayıt değiştirmez; önerdiği işlem düğme olarak gelir, siz dokunursanız yapılır. Muhasebe sorularını yalnız yönetici sorabilir. Asistan ücretli planlarda ve klinikte açıksa görünür. Hasta adı, telefonu gibi kişisel bilgiler yapay zekâ modeline gönderilmez.
 
 ### Abonelik
 
@@ -65,11 +82,27 @@ Her şey hasta kartından başlar: vizitler, fotoğraflar, onamlar, randevular, 
 2. Ad soyad ve telefon girin; bu kadarı yeterli. Telefon ülke koduyla tek biçimde kaydedilir, WhatsApp mesajları bu numaraya gider.
 3. İsterseniz TC kimlik no, doğum tarihi, cinsiyet, e-posta, uyruk ve not ekleyin.
 
+Elle yazmak yerine:
+
+- **Kimlikten oku:** T.C. kimlik kartını veya pasaportu telefonun arkasına tutun (NFC). Ad, soyad, TC/pasaport no, doğum tarihi ve cinsiyet otomatik dolar. Önce kamera kartın arka yüzündeki 3 satırlık yazıyı (MRZ; pasaportta fotoğraflı sayfanın altındaki 2 satır) okur, böylece çipin kilidi açılır. Eski, çipsiz kimlik kartlarıyla çalışmaz.
+- **Rehberden ekle:** telefon rehberinden kişiyi seçin; ad, telefon ve e-posta otomatik dolar. İlk seferde rehber izni istenir.
+
 TC kimlik no'nun girilmesi önemlidir: e-SMM makbuzu ve e-Nabız bildirimi bununla yapılır. TC'si olmayan hastada makbuz 11111111111 (nihai tüketici) adına kesilir; yabancı uyruklu hastada e-Nabız gönderimi otomatik kapalıdır.
 
 ### Aramak ve listelemek
 
-Hastalar ekranında ad, telefon veya TC ile arayın. Liste son vizite göre sıralanır. Panelde (HASTALAR sekmesi) aynı liste daha geniş tabloyla açılır.
+Hastalar ekranında ad, telefon veya TC ile arayın. **İşleme göre de aranır:** "burun dolgusu" ya da "botoks" yazınca o işlemi yapılmış hastalar, işlemin tarihiyle listelenir.
+
+Liste son görülen 50 hastayı gösterir; her satırda son vizitin tarihi ve işlemi yazar (işlemsiz muayenelerde **Muayene**), sağda varsa sıradaki randevu tarihi görünür. Üstteki filtreler:
+
+| Filtre | Kimleri gösterir |
+|---|---|
+| Kontrol bekleyen | Son işleminin üzerinden 7–45 gün geçmiş, kontrolü yapılmamış hastalar |
+| Doğum günü | Bugün doğum günü olanlar |
+| Bu ay yeni | Bu ay kaydedilen hastalar |
+| Muayene | Son viziti işlemsiz muayene olan hastalar |
+
+Panelde (HASTALAR sekmesi) aynı liste ve filtreler daha geniş tabloyla açılır.
 
 ### Hasta detayı
 
@@ -92,6 +125,8 @@ Hasta portalı, hastanın randevularını, paketlerini, paylaşılan fotoğrafla
 ### Ön bilgi (sağlık) formu
 
 Randevu veya vizitten formu WhatsApp ile gönderin; online randevudan sonra otomatik de istenebilir. Hasta alerji, ilaç, gebelik, geçmiş işlemler gibi soruları kendi telefonundan yanıtlar. Riskli yanıtlar ana ekranda uyarı olarak görünür ve hasta kartında saklanır.
+
+Hasta detayından gönderilen form doğrudan o hastaya bağlanır. Online randevu sonrası ya da genel linkle gelen form, telefon numarası ve adla eşleşen hastaya otomatik bağlanır; eşleşme yoksa formdan yeni hasta açılabilir. Yanlış hastaya bağlandıysa formdaki **Bağlantıyı kaldır** ile çözün.
 
 ### Hasta silmek ve birleştirmek
 
@@ -165,7 +200,7 @@ En az 2 vizit gerekir.
 
 1. Hasta detayında karşılaştır butonuna basın.
 2. Vizitleri (ör. işlem günü ve 2. hafta kontrolü) ve açıları seçin.
-3. Kolaj editöründe düzeni, tarih ve logo gösterimini ayarlayın.
+3. Kolaj editöründe düzeni, tarih ve logo gösterimini ayarlayın. **Çıkartmalar** (tıbbi işaretler, oklar, hatlar) ve **Yazı ekle** ile açıklama koyabilirsiniz; klinik logosu filigran olarak eklenir (logo Ayarlar > Klinik bilgileri'nden yüklenir).
 4. Kolaj olarak kaydedin veya paylaşın.
 
 ### PDF rapor
@@ -183,6 +218,10 @@ Vizit detayında PDF rapor'a basın. Düzen seçenekleri:
 ### Hastaya fotoğraf göndermek
 
 Hasta detayında paylaş ikonuna basın, fotoğrafları seçin. Süreli ve güvenli bir link WhatsApp ile gider; linki istediğiniz an iptal edebilirsiniz. Fotoğraf dosyası WhatsApp'a ek olarak gitmez, böylece kontrol sizde kalır.
+
+### İşlem sonrası öneriler
+
+Vizit detayındaki **İşlem sonrası öneriler** kartından, yapılan işleme uygun bakım metnini (ör. botoks sonrası 4 saat eğilmeyin) seçip hastaya WhatsApp ile gönderin. Kart gönderildi mi, ne zaman gönderildi gösterir; **Tekrar** ile yeniden yollanır. Metinleri **Metinleri düzenle**'den kendi önerilerinize göre değiştirin.
 
 ### Belgeler
 
@@ -244,8 +283,11 @@ Randevuya dokunarak düzenleyin, taşıyın, iptal edin veya "Geldi" / "Gelmedi"
 | Doktorlar | Ayarlar > Doktorlar | Her doktorun kendi çalışma saatleri olabilir; online randevuda gösterilip gizlenebilir. Tek doktorlu klinikte gerekmez |
 | Odalar ve cihazlar | Ayarlar > Odalar ve cihazlar | Lazer, HIFU gibi tek cihazda çakışmayı önler |
 | Kapalı saatler | Ayarlar > Kapalı saatler | Ameliyat, izin, tatil için gün veya saat aralığı kapatır; bu saatler online randevuda görünmez |
+| Kapalı günler | Randevu defteri > sağ üstteki ⋮ > Günü kapat | Seçili günün tamamını kapatır; defterde kapalı görünür, online randevuda seçilemez. Aynı menüden Günü aç ile açılır |
 
-Randevu defteri doktora göre filtrelenebilir.
+Randevu defteri doktora göre filtrelenebilir. Haftalık şeritte her günün altında randevu sayısı görünür.
+
+**Resmi tatiller:** Türkiye'deki kliniklerde resmi tatiller (bayramlar, milli günler) kendiliğinden kapalı gün olur; arife ve 28 Ekim gibi yarım günler açık kalır. O gün çalışacaksanız defterde ⋮ > Günü aç yeterli. Ayarı Ayarlar > Online randevu > **Resmi tatillerde online randevuyu kapat**'tan kapatabilirsiniz.
 
 ### Hatırlatma
 
@@ -280,6 +322,10 @@ Panelde AJANDA sekmesi günlük ve haftalık görünümü geniş ekranda verir; 
 
 İstatistik ekranı kaç mesaj gönderildiğini ve bunlardan kaç hastanın randevu aldığını gösterir.
 
+### Doğum günü kutlaması
+
+Bugün doğum günü olan hastalar ana ekranda ve Hastalar > **Doğum günü** filtresinde görünür. WhatsApp düğmesiyle kutlama mesajı hazır gelir; gönderdiğinizde (ya da Mesajlar'dan yazdığınızda) hasta o günün listesinden düşer. Mesaj metnini Ayarlar > Hatırlatıcılar'dan değiştirin.
+
 ## Mesajlar (WhatsApp, Instagram, Facebook)
 
 Kliniğin WhatsApp Business numarasına, Instagram hesabına ve Facebook sayfasına gelen mesajlar Klirena'da tek gelen kutusunda toplanır. Bu bölüm, kliniğin Meta hesabı bağlandıktan sonra görünür. Bağlantıyı şimdilik destek ekibiyle birlikte yapıyoruz: support@klirena.com.
@@ -313,10 +359,11 @@ Kişi size yazdıktan sonraki 24 saat içinde serbest cevap verebilirsiniz. Sür
 ### Vizitte ücret ve ödeme
 
 1. Vizit detayında Ücret ekle'ye basın.
-2. Tutarı ve açıklamayı girin. Birden fazla işlem varsa İşlemlere böl ile satır ekleyin (ör. Muayene 1.500 ₺ + Plexr 8.000 ₺). Tutarı olan her satıra işlem adı yazılmalıdır.
-3. Ödemeyi seçin: Tamamı, Kısmi veya Sonra. Ödeme şekli: Nakit, Kart, Havale / EFT.
-4. Kısmi veya sonraya bırakılan tutar hastanın hesabına borç olarak yazılır.
-5. e-SMM kullanıyorsanız "e-SMM oluştur" düğmesini açık bırakın; kaydedince makbuz kesilir (bkz. e-SMM bölümü).
+2. Ücret penceresi vizitin işlemlerine göre hazır satırlarla açılır: ilk satır **Muayene**, ardından vizitte yazılan her işlem ayrı satır (ör. Muayene / Botoks / Mezoterapi). İşlemsiz muayenede yalnız Muayene satırı gelir. Tutarları yazın; tutarı boş bırakılan satır kaydedilmez ve makbuza girmez. Satır adı değiştirilebilir, + ile satır eklenir.
+3. Her satırın KDV'si %10 gelir; gerekiyorsa satırda %20'yi (veya diğer oranları) seçin.
+4. Ödemeyi seçin: Tamamı, Kısmi veya Sonra. Ödeme şekli: Nakit, Kart, Havale / EFT.
+5. Kısmi veya sonraya bırakılan tutar hastanın hesabına borç olarak yazılır.
+6. e-SMM kullanıyorsanız "e-SMM oluştur" düğmesini açık bırakın; kaydedince makbuz kesilir (bkz. e-SMM bölümü).
 
 Vizitte kullanılan ürünlerin lot maliyeti girilmişse vizit kartı ürün maliyetini ve kârı da gösterir.
 
@@ -367,10 +414,11 @@ Uygulamada Muhasebe > e-SMM ayarları, panelde AYARLAR > e-Fatura. Sağlayıcın
 
 | Sağlayıcı | Gerekenler | Not |
 |---|---|---|
-| İşNet (Nette Fatura) | İşNet'e kayıtlı VKN/TCKN (boşluksuz; serbest meslekte genelde 11 haneli TCKN), düzenleyen bilgileri, KDV oranı | Şifre gerekmez. İlk kez kesmeden önce efaturadestek@nettefatura.com.tr adresine yazıp Klirena sunucu IP'sinin (185.92.0.252) hesabınıza tanımlanmasını isteyin |
+| İşNet (Nette Fatura) | İşNet'e kayıtlı VKN/TCKN (boşluksuz; serbest meslekte genelde 11 haneli TCKN), düzenleyen bilgileri, KDV oranı | Şifre gerekmez. İlk kez kesmeden önce efaturadestek@nettefatura.com.tr adresine yazıp Klirena sunucu IP'sinin (213.250.131.127) hesabınıza tanımlanmasını isteyin |
 | Paraşüt | Şirket numarası (Paraşüt adres çubuğundaki sayı), Client ID, Client Secret, Paraşüt e-posta ve şifreniz, belge türü (e-SMM / e-Arşiv), KDV oranı | API erişimini Paraşüt'ten isteyin. Tahsilatın işleneceği kasa/banka hesabı seçilebilir |
 | Nilvera | API anahtarı, seri (3 harf; boşsa varsayılan), düzenleyen bilgileri, KDV oranı | Portalda e-SMM şablonu ve serisi tanımlı olmalı |
 | Başka yerden kesiyorum (manuel) | — | Makbuzu kendi programınızda kesip numarasını ödemeye yazın; aylık Excel'i muhasebecinize gönderin |
+| Klirena fatura (Türkiye dışı) | Klinik unvanı, adres ve vergi bilgileri | Türkiye, Portekiz ve İspanya dışındaki klinikler için Klirena'nın kendi PDF faturası; numaralar boşluksuz ilerler |
 
 Kaydettikten sonra Bağlantıyı test et'e basın. Ortam: Test seçiliyken kesilen makbuzlar gerçek değildir; canlıya geçerken Ortam: Gerçek seçin. Bu ayarlarda "e-SMM oluştur" düğmesinin açık mı kapalı mı başlayacağını da belirlersiniz.
 
@@ -382,7 +430,7 @@ Kaydettikten sonra Bağlantıyı test et'e basın. Ortam: Test seçiliyken kesil
 
 ### Çok satırlı makbuz ve farklı KDV oranları
 
-Muayene ve işlem ayrı satırlarda görünsün istiyorsanız vizit ücretini İşlemlere böl ile satırlara ayırın; makbuz aynı satırlarla kesilir. Panelde makbuz keserken de satır ekleyebilir ve her satıra ayrı KDV oranı seçebilirsiniz (%0, %1, %10, %20). Tutarlar KDV dahildir; matrah ve KDV her oran için ayrı hesaplanıp toplamı gösterilir.
+Vizit ücreti Muayene ve işlemler için ayrı satırlarla açıldığından makbuz da aynı satırlarla kesilir. Panelde makbuz keserken de satır ekleyebilir ve her satıra ayrı KDV oranı seçebilirsiniz (%0, %1, %10, %20). Tutarlar KDV dahildir; matrah ve KDV her oran için ayrı hesaplanıp toplamı gösterilir.
 
 ### İptal ve düzeltme
 
@@ -407,6 +455,8 @@ Ayarlar > Stok (panelde STOK sekmesi) > Ürün ekle:
 | Açıldıktan sonra kullanım süresi | Gün olarak; açık şişe süresi dolunca uyarı |
 | Ürün barkodu (GTIN) | İlk okutmada otomatik kaydedilir |
 
+Ürün adını yazarken **ortak katalog** önerileri çıkar: diğer Klirena kliniklerinin aynı ürün için doğruladığı ad, birim ve GTIN. Öneriyi seçince alanlar dolar; GTIN'i bilinmeyen kutuyu tanımak kolaylaşır.
+
 ### Stok girişi (lot)
 
 1. Lot girişi'ne veya Barkod / karekod okut'a basın.
@@ -417,7 +467,7 @@ Ayarlar > Stok (panelde STOK sekmesi) > Ürün ekle:
 ### Günlük kullanım
 
 - Vizitte kullanılan ürünü (lot seçerek) ekleyin veya enjeksiyon haritasına yazın; stok düşer, lot hastanın vizitine kaydedilir.
-- Şişeyi açtığınızda "Şişeyi açtım" deyin; açık kalma süresi takip edilir.
+- Şişeyi açtığınızda "Şişeyi açtım" deyin; açık kalma süresi takip edilir. **Açık flakonlar** kartı (ana ekran ve Stok) her açık şişenin ne zaman açıldığını, kalan miktarını ve süresinin dolmasına kaç saat kaldığını gösterir; süresi dolanı **Fire** ile stoktan düşün.
 - Fire / imha ve Sayım düzeltme (+ fazla, − eksik) ile stoku gerçeğe eşitleyin.
 - Uyarılar: Düşük stok, SKT yaklaşıyor, Açık şişe süresi doldu. Ana ekranda da görünür.
 - "Bu lotu alan hastalar": bir ürün geri çağrılırsa (recall) o lotun yapıldığı tüm hastalar listelenir.
@@ -428,12 +478,12 @@ Toksinler ilaç (İTS), dolgular tıbbi cihazdır (ÜTS). Kutu karekodla stoka g
 
 Kurulum (panel > ÜTS / İTS sekmesi):
 
-1. **ÜTS:** ÜTS'de Kullanıcı > Sistem Kullanıcısı Tanımlama'dan sistem token'ı alın. Token için izinli IP olarak 185.92.0.252 yazın. Token'ı panele girin, "ÜTS bildirimlerini gönder"i açın.
+1. **ÜTS:** ÜTS'de Kullanıcı > Sistem Kullanıcısı Tanımlama'dan sistem token'ı alın. Token için izinli IP olarak 213.250.131.127 yazın. Token'ı panele girin, "ÜTS bildirimlerini gönder"i açın.
 2. **İTS:** GLN, İTS kullanıcı adı ve şifresini girin, "İTS bildirimlerini gönder"i açın.
 3. **Ürün türü:** her üründe İTS (ilaç) veya ÜTS (tıbbi cihaz) seçin; Otomatik seçilirse ünite → İTS, ml → ÜTS sayılır.
 4. Ortam: önce Test (gerçek kayda bir şey gitmez), sonra Gerçek ortam.
 
-Token ve şifre şifreli saklanır, bir daha gösterilmez. Bildirim listesi her kaydın durumunu gösterir: Bekliyor, Gönderildi, Atlandı, Hata. Hatalı bildirimi düzeltip Tekrar dene ile yeniden gönderin.
+Token ve şifre şifreli saklanır, bir daha gösterilmez. Bildirim listesi her kaydın durumunu gösterir: Bekliyor, Gönderildi, Atlandı, Hata. Hatalı bildirimi düzeltip Tekrar dene ile yeniden gönderin. Kuruma hiç gitmemiş (yanlış ya da mükerrer) bir kaydı **Sil** ile kaldırabilirsiniz; gönderilmiş bildirim silinmez.
 
 ### Bildirimleri takip etmek
 
@@ -553,6 +603,7 @@ Herhangi bir bilgisayarın tarayıcısında klirena.com/panel'i açın, uygulama
 | ONLINE RANDEVU | Hizmetler, süreler, çalışma saatleri, link ve karekod |
 | GERİ ÇAĞIR | Kontrol ve tekrar zamanı gelenler, Google yorumu |
 | STOK | Ürünler, lotlar, uyarılar |
+| MESAJLAR | WhatsApp, Instagram, Facebook gelen kutusu |
 | ÜTS / İTS | Bildirim ayarları ve bildirim listesi |
 | MUHASEBE | Gelir-gider, alacak, e-SMM, muhasebeciye dışa aktarma |
 | AYARLAR | Klinik bilgileri, kullanıcılar, e-Fatura, e-Nabız, güvenli yükleme linki, şifre |
@@ -586,7 +637,7 @@ Uygulamada Ayarlar > Veri Erişimi aynı seçeneklere yönlendirir.
 
 ## Güvenlik, KVKK ve destek
 
-Hasta verisi şifreli bağlantıyla güvenli bulut sunucusunda saklanır, her klinik yalnızca kendi verisini görür ve her gece yedeklenir. Sizin tarafınızda yapılması gerekenler aşağıdadır.
+Hasta verisi şifreli bağlantıyla **Türkiye'deki** sunucularımızda, şifreli diskte saklanır; her klinik yalnızca kendi verisini görür ve veriler her gece şifreli olarak yedeklenir. Sizin tarafınızda yapılması gerekenler aşağıdadır.
 
 ### Sizin yapmanız gerekenler
 
@@ -605,6 +656,10 @@ KVKK açısından klinik veri sorumlusu, Klirena veri işleyendir. Klirena hasta
 ### Silinen kayıtlar
 
 Silinen vizit; fotoğrafları, belgeleri ve bağlı kontrolleriyle birlikte listelerden kaldırılır, kayıt arşivde saklanır. İmzalı onamlar ve kesilmiş e-SMM'ler silinemez.
+
+### Kullanılmayan hesaplar
+
+12 ay boyunca hiç girilmeyen hesaba e-posta gönderilir; 30 gün içinde giriş yapılmazsa hesap silinir (silmeden 7 gün önce son hatırlatma gider). Kliniğinizde hasta kaydı varsa e-posta, verilerinizi önce panelden indirmenizi hatırlatır.
 
 ### Hesap silme
 

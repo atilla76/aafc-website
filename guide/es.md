@@ -56,6 +56,24 @@ En Configuración > Idioma, elija entre 10 idiomas. Los mensajes al paciente, la
 
 Los planes aparecen en la tarjeta Premium, en la parte superior de Configuración. La suscripción se contrata, se gestiona y se cancela desde su cuenta de App Store o Google Play; Klirena no guarda datos de pago.
 
+### Notificaciones
+
+La app puede enviar estas notificaciones a su teléfono:
+
+- **Mensaje nuevo:** cuando un paciente escribe a sus Mensajes conectados. Nunca muestra el nombre del paciente ni el texto, solo el número de mensajes sin leer.
+- **Avisos de Klirena:** funciones nuevas e información importante (pocas veces).
+- **Consejos diarios:** como mucho un consejo breve al día sobre una función que su clínica aún no usa. Al tocarlo se abre la pantalla correspondiente y una explicación paso a paso. Se desactivan en Ajustes > Notificaciones > Consejos diarios.
+
+Para desactivar todas las notificaciones, use Ajustes del teléfono > Notificaciones > Klirena.
+
+### Asistente Klirena
+
+Toque la tarjeta **Asistente Klirena** en Accesos directos de la pantalla de inicio y pregunte sobre su clínica y Klirena: «¿Cuántas citas tengo hoy?», «¿Qué pacientes recibieron este lote?», «¿Cómo activo la reserva online?». El asistente solo lee, no cambia registros; las acciones que propone aparecen como botones y solo se ejecutan si usted las toca. Solo un administrador puede preguntar sobre contabilidad. Nombres, teléfonos y datos personales similares no se envían al modelo de IA. El asistente aparece en los planes de pago si está activado para la clínica.
+
+### Permiso de cobro
+
+Además de Administrador y Usuario, se puede dar a un usuario **permiso de cobro**: ve la tarjeta de importe de la visita que abre, introduce el importe y cobra, pero no ve totales mensuales, pagos de otros pacientes ni contabilidad. La cifra **Ingresos brutos este mes** de la pantalla de inicio solo la ven los administradores.
+
 ## Pacientes
 
 Todo parte de la ficha del paciente: visitas, fotos, consentimientos, citas, paquetes y cuenta se reúnen en una sola pantalla.
@@ -95,6 +113,14 @@ Envíe el formulario por WhatsApp desde la cita o la visita; también puede soli
 ### Eliminar y combinar pacientes
 
 Un paciente se elimina desde el menú del detalle; se borra junto con sus visitas, fotos y consentimientos, así que asegúrese antes. En la importación, los pacientes duplicados se omiten automáticamente.
+
+### Alta y búsqueda más rápidas
+
+- **Leer del documento:** acerque un DNI o pasaporte con chip a la parte trasera del teléfono (NFC). Primero la cámara lee las líneas de lectura mecánica (MRZ) para desbloquear el chip; después se rellenan nombre, número de documento, fecha de nacimiento y sexo. Los documentos antiguos sin chip no funcionan.
+- **Añadir desde contactos:** elija a la persona en los contactos del teléfono; se rellenan nombre, teléfono y correo.
+- **Buscar por tratamiento:** escribir «relleno de labios» o «bótox» en la búsqueda muestra los pacientes con ese tratamiento y la fecha.
+- **Filtros** sobre la lista: *Pendiente de control* (7–45 días tras el último tratamiento, sin control), *Cumpleaños* (hoy), *Nuevos este mes*, *Consulta* (la última visita fue una consulta sin tratamiento). Cada fila muestra la última visita y, a la derecha, la próxima cita.
+- **Asignación del formulario de salud:** un formulario enviado desde la ficha del paciente queda vinculado a ese paciente. Uno que llega de la reserva online o de un enlace general se vincula automáticamente al paciente con el mismo teléfono y nombre; si se vincula al paciente equivocado, use **Quitar vínculo** en el formulario.
 
 ## Visitas y fotos
 
@@ -185,6 +211,14 @@ En el detalle del paciente, pulse el icono de compartir y elija las fotos. Se en
 ### Documentos
 
 Suba a Documentos, en el detalle del paciente, los PDF e imágenes como resultados de análisis, informes de alta e informes externos. En el panel también se pueden añadir arrastrando y soltando.
+
+### Cuidados posteriores
+
+En la visita, la tarjeta **Cuidados posteriores** permite elegir el texto adecuado al tratamiento (p. ej. «no agacharse en 4 horas tras el bótox») y enviarlo al paciente por WhatsApp. La tarjeta indica si se envió y cuándo; **Otra vez** lo manda otra vez. Adapte los textos con **Editar textos**.
+
+### Pegatinas y texto en los collages
+
+En el editor de collages puede añadir **pegatinas** (marcas médicas, flechas, líneas) y **texto**; el logotipo de la clínica se añade como marca de agua (suba el logotipo en Ajustes > Datos de la clínica).
 
 ## Consentimientos
 
@@ -278,6 +312,14 @@ El plazo de control y de repetición se calcula automáticamente según el proce
 
 La pantalla de estadísticas muestra cuántos mensajes se enviaron y a cuántos de esos pacientes se les dio cita.
 
+### Cerrar un día entero
+
+En la agenda de citas abra el menú **⋮** arriba a la derecha y elija **Cerrar día**: el día seleccionado aparece cerrado y no se puede elegir en la reserva online. **Abrir día** en el mismo menú lo vuelve a abrir. La franja semanal muestra el número de citas bajo cada día.
+
+### Felicitaciones de cumpleaños
+
+Los pacientes que cumplen años hoy aparecen en la pantalla de inicio y en el filtro **Cumpleaños** de Pacientes. El botón de WhatsApp prepara una felicitación; al enviarla (o escribirle en Mensajes) el paciente sale de la lista del día. Cambie el texto en Ajustes > Recordatorios.
+
 ## Mensajes (WhatsApp, Instagram, Facebook)
 
 Los mensajes al número de WhatsApp Business, a la cuenta de Instagram y a la página de Facebook de la clínica llegan a una sola bandeja de entrada en Klirena. Esta sección aparece cuando se conecta la cuenta de Meta de la clínica. Por ahora hacemos la conexión junto contigo: support@klirena.com.
@@ -352,6 +394,14 @@ Al final del día, pulse **Cerrar caja**; se muestra el cobro en efectivo de ese
 
 "Enviar al contable (Excel/CSV)" entrega en un archivo todos los movimientos del periodo seleccionado. También se descarga desde la pestaña CONTABILIDAD del panel.
 
+### Líneas de importe preparadas
+
+Al añadir un importe a una visita, la ventana se abre con líneas ya preparadas: primero **Consulta** y después una línea por cada tratamiento escrito en la visita (p. ej. Consulta / Bótox / Mesoterapia). Una consulta sin tratamiento solo tiene la línea de consulta. Introduzca los importes; una línea sin importe no se guarda. Puede renombrar líneas, añadir con + y elegir el tipo de IVA por línea.
+
+### Factura Klirena (fuera de Turquía, Portugal y España)
+
+Las clínicas fuera de Turquía, Portugal y España pueden emitir la factura PDF propia de Klirena al cobrar: introduzca una vez la razón social, la dirección y los datos fiscales en los ajustes de facturación; la numeración es correlativa, sin saltos.
+
 ## Facturación en España (VERI*FACTU)
 
 Las clínicas en España emiten facturas simplificadas (tickets) con B2Brouter, que registra cada una en la AEAT a través de VERI*FACTU. Necesita su propia cuenta de B2Brouter; Klirena no cobra nada adicional. Estas pantallas solo aparecen cuando el prefijo del teléfono de la clínica es +34.
@@ -424,6 +474,11 @@ Configuración > Stock (pestaña STOCK en el panel) > Añadir producto:
 ### Coste y beneficio
 
 Si introduce el coste unitario al registrar el lote, la tarjeta de la visita y el informe de beneficios calculan el coste real del material. Los productos sin precio de caja muestran en el informe la alerta "falta el coste".
+
+### Catálogo compartido y viales abiertos
+
+- Al escribir el nombre de un producto aparecen **sugerencias del catálogo**: el nombre, la unidad y el código de barras (GTIN) que otras clínicas Klirena confirmaron para el mismo producto. Al elegir una se rellenan los campos.
+- Al abrir un vial, toque **Vial abierto**. La tarjeta **Viales abiertos** (inicio y Stock) muestra cuándo se abrió cada uno, cuánto queda y cuántas horas faltan; registre uno caducado con **Desechar** para que salga del stock.
 
 ## Estadísticas e informes
 
@@ -555,3 +610,11 @@ Envíe un e-mail desde su dirección registrada a support@klirena.com con el asu
 | support@klirena.com | Informe de errores, traspaso de datos |
 
 Al informar de un error, indique la versión de la aplicación (al final de Configuración), el modelo del teléfono, lo que estaba haciendo y una captura de pantalla con los datos del paciente tapados.
+
+### Dónde se guardan sus datos
+
+Los datos de los pacientes se guardan en nuestros servidores de Turquía, en discos cifrados, con una copia de seguridad cifrada cada noche. Cada clínica ve solo sus propios datos.
+
+### Cuentas sin uso
+
+Una cuenta que no se usa durante 12 meses recibe un correo; si nadie inicia sesión en 30 días, la cuenta se elimina (7 días antes se envía un último aviso). Si su clínica tiene registros de pacientes, el correo le recuerda descargar antes sus datos desde el panel web.

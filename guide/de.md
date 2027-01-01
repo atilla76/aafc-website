@@ -56,6 +56,24 @@ Wählen Sie unter Einstellungen > Sprache eine von 10 Sprachen. Nachrichten an P
 
 Ganz oben in den Einstellungen sehen Sie auf der Premium-Karte die Tarife. Das Abonnement wird über Ihr App-Store- oder Google-Play-Konto abgeschlossen, verwaltet und gekündigt. Klirena speichert keine Zahlungsdaten.
 
+### Benachrichtigungen
+
+Die App kann diese Benachrichtigungen an Ihr Telefon senden:
+
+- **Neue Nachricht:** wenn ein Patient über Ihre verbundenen Nachrichten schreibt. Name und Text werden nie angezeigt, nur die Zahl der ungelesenen Nachrichten.
+- **Klirena-Mitteilungen:** neue Funktionen und wichtige Hinweise (selten).
+- **Tägliche Tipps:** höchstens ein kurzer Tipp pro Tag zu einer Funktion, die Ihre Praxis noch nicht nutzt. Ein Tipp öffnet den passenden Bildschirm und eine Schritt-für-Schritt-Erklärung. Abschalten unter Einstellungen > Benachrichtigungen > Tägliche Tipps.
+
+Alle Benachrichtigungen schalten Sie in den Telefoneinstellungen unter Mitteilungen > Klirena ab.
+
+### Klirena-Assistent
+
+Tippen Sie auf dem Startbildschirm unter Verknüpfungen auf **Klirena-Assistent** und fragen Sie zu Ihrer Praxis und zu Klirena: „Wie viele Termine habe ich heute?“, „Welche Patienten haben diese Charge erhalten?“, „Wie aktiviere ich die Online-Buchung?“. Der Assistent liest nur und ändert keine Daten; vorgeschlagene Aktionen erscheinen als Schaltflächen und werden erst ausgeführt, wenn Sie tippen. Fragen zur Buchhaltung kann nur ein Admin stellen. Namen, Telefonnummern und ähnliche personenbezogene Daten werden nicht an das KI-Modell gesendet. Der Assistent erscheint in bezahlten Plänen, wenn er für die Praxis eingeschaltet ist.
+
+### Zahlungsberechtigung
+
+Neben Admin und Benutzer kann ein Benutzer eine **Zahlungsberechtigung** erhalten: Er sieht die Honorarkarte des Besuchs, den er öffnet, trägt das Honorar ein und kassiert, sieht aber keine Monatssummen, keine Zahlungen anderer Patienten und keine Buchhaltung. Die Zahl **Bruttoeinnahmen diesen Monat** auf dem Startbildschirm sehen nur Admins.
+
 ## Patienten
 
 Alles beginnt in der Patientenkarte: Besuche, Fotos, Einwilligungen, Termine, Pakete und Konto sind auf einem Bildschirm vereint.
@@ -95,6 +113,14 @@ Senden Sie den Fragebogen aus einem Termin oder Besuch per WhatsApp. Nach einer 
 ### Patienten löschen und zusammenführen
 
 Löschen Sie einen Patienten in den Patientendetails über das Menü. Er wird mit seinen Besuchen, Fotos und Einwilligungen entfernt, prüfen Sie daher vorher genau. Beim Import werden doppelte Patienten automatisch übersprungen.
+
+### Schneller erfassen und suchen
+
+- **Aus Ausweis lesen:** Halten Sie einen Ausweis oder Reisepass mit Chip an die Rückseite des Telefons (NFC). Zuerst liest die Kamera die maschinenlesbaren Zeilen (MRZ) und entsperrt damit den Chip; danach werden Name, Ausweisnummer, Geburtsdatum und Geschlecht ausgefüllt. Ältere Ausweise ohne Chip funktionieren nicht.
+- **Aus Kontakten hinzufügen:** Person aus den Telefonkontakten wählen; Name, Telefon und E-Mail werden übernommen.
+- **Nach Behandlung suchen:** „Lippenfiller“ oder „Botox“ in der Suche zeigt die Patienten mit dieser Behandlung und dem Datum.
+- **Filter** über der Liste: *Kontrolle fällig* (7–45 Tage nach der letzten Behandlung, noch keine Kontrolle), *Geburtstag* (heute), *Neu diesen Monat*, *Untersuchung* (letzter Besuch war eine Untersuchung ohne Behandlung). Jede Zeile zeigt den letzten Besuch und rechts den nächsten Termin.
+- **Zuordnung des Gesundheitsfragebogens:** Ein von der Patientenseite gesendeter Bogen gehört zu diesem Patienten. Ein Bogen aus der Online-Buchung oder über einen allgemeinen Link wird automatisch dem Patienten mit gleicher Telefonnummer und gleichem Namen zugeordnet; bei falscher Zuordnung auf **Zuordnung entfernen** tippen.
 
 ## Besuche und Fotos
 
@@ -185,6 +211,14 @@ Tippen Sie in den Patientendetails auf das Teilen-Symbol und wählen Sie die Fot
 ### Dokumente
 
 Laden Sie PDFs und Bilder wie Laborergebnisse, Arztbriefe und Fremdbefunde unter Dokumente in den Patientendetails hoch. Im Panel geht das auch per Drag-and-drop.
+
+### Nachsorge-Hinweise
+
+Im Besuch wählen Sie auf der Karte **Nachsorge-Hinweise** den passenden Text zur Behandlung (z. B. „4 Stunden nach Botox nicht bücken“) und senden ihn per WhatsApp an den Patienten. Die Karte zeigt, ob und wann er gesendet wurde; **Erneut** schickt ihn noch einmal. Mit **Texte bearbeiten** passen Sie die Hinweise an.
+
+### Sticker und Text in Collagen
+
+Im Collage-Editor fügen Sie **Sticker** (medizinische Markierungen, Pfeile, Linien) und **Text** hinzu; Ihr Praxislogo erscheint als Wasserzeichen (Logo unter Einstellungen > Praxisdaten hochladen).
 
 ## Einwilligungen
 
@@ -278,6 +312,14 @@ Je nach Behandlung werden Kontroll- und Wiederholungszeitpunkt automatisch berec
 
 Der Statistikbildschirm zeigt, wie viele Nachrichten gesendet wurden und wie viele Patienten daraufhin einen Termin gebucht haben.
 
+### Einen ganzen Tag schließen
+
+Öffnen Sie im Terminbuch oben rechts das Menü **⋮** und wählen Sie **Tag schließen**: Der gewählte Tag wird als geschlossen angezeigt und ist in der Online-Buchung nicht wählbar. **Tag öffnen** im selben Menü macht ihn wieder frei. Der Wochenstreifen zeigt unter jedem Tag die Zahl der Termine.
+
+### Geburtstagsgrüße
+
+Patienten mit heutigem Geburtstag erscheinen auf dem Startbildschirm und unter dem Filter **Geburtstag** in Patienten. Die WhatsApp-Taste bereitet einen Gruß vor; nach dem Senden (oder einer Nachricht in Nachrichten) verschwindet der Patient aus der heutigen Liste. Den Text ändern Sie unter Einstellungen > Erinnerungen.
+
 ## Nachrichten (WhatsApp, Instagram, Facebook)
 
 Nachrichten an die WhatsApp-Business-Nummer, das Instagram-Konto und die Facebook-Seite der Praxis landen in Klirena in einem gemeinsamen Posteingang. Dieser Bereich erscheint, sobald das Meta-Konto der Praxis verbunden ist. Die Verbindung richten wir derzeit gemeinsam mit Ihnen ein: support@klirena.com.
@@ -352,6 +394,14 @@ Tippen Sie am Tagesende auf **Kasse abschließen**. Die Barzahlungen des Tages w
 
 „An Steuerberater senden (Excel/CSV)" gibt alle Buchungen des gewählten Zeitraums als Datei aus. Im Panel laden Sie sie auch im Tab BUCHHALTUNG herunter.
 
+### Vorbereitete Honorarzeilen
+
+Wenn Sie einem Besuch ein Honorar hinzufügen, öffnet sich das Fenster mit vorbereiteten Zeilen: zuerst **Untersuchung**, dann eine Zeile je im Besuch eingetragener Behandlung (z. B. Untersuchung / Botox / Mesotherapie). Eine Untersuchung ohne Behandlung erhält nur die Untersuchungszeile. Tragen Sie die Beträge ein; eine Zeile ohne Betrag wird nicht gespeichert. Zeilen lassen sich umbenennen, mit + ergänzen, und der Steuersatz ist je Zeile wählbar.
+
+### Klirena-Rechnung (außerhalb der Türkei, Portugals und Spaniens)
+
+Praxen außerhalb der Türkei, Portugals und Spaniens können beim Kassieren die eigene PDF-Rechnung von Klirena ausstellen: Firmenname, Adresse und Steuerdaten einmal in den Rechnungseinstellungen eintragen; die Rechnungsnummern laufen lückenlos.
+
 ## Lager
 
 Sie buchen Ware ein, indem Sie den QR-Code der Packung scannen. Wird sie beim Patienten verwendet, verringert sich die Menge. Es ist jederzeit nachvollziehbar, welcher Patient welche Charge erhalten hat.
@@ -389,6 +439,11 @@ Einstellungen > Lager (im Panel Tab LAGER) > **Produkt hinzufügen**:
 ### Kosten und Gewinn
 
 Wird bei der Chargenerfassung der Stückpreis eingegeben, berechnen Besuchskarte und Gewinnbericht die tatsächlichen Materialkosten. Produkte ohne eingegebenen Packungspreis lösen im Bericht die Warnung „Kosten fehlen" aus.
+
+### Gemeinsamer Produktkatalog und offene Fläschchen
+
+- Beim Eintippen eines Produktnamens erscheinen **Katalogvorschläge**: Name, Einheit und Barcode (GTIN), die andere Klirena-Praxen für dasselbe Produkt bestätigt haben. Ein Vorschlag füllt die Felder aus.
+- Beim Öffnen eines Fläschchens tippen Sie auf **Flasche angebrochen**. Die Karte **Geöffnete Fläschchen** (Startbildschirm und Lager) zeigt, wann jedes geöffnet wurde, wie viel übrig ist und wie viele Stunden bleiben; ein abgelaufenes buchen Sie mit **Verwerfen** aus dem Lager aus.
 
 ## Statistiken und Berichte
 
@@ -520,3 +575,11 @@ Senden Sie von Ihrer registrierten E-Mail-Adresse eine E-Mail mit dem Betreff �
 | support@klirena.com | Fehlermeldung, Datenübernahme, Hilfe bei der Einrichtung |
 
 Geben Sie bei einer Fehlermeldung die App-Version (ganz unten in den Einstellungen), das Smartphone-Modell, Ihre Schritte und einen Screenshot an, auf dem Patientendaten abgedeckt sind.
+
+### Wo Ihre Daten gespeichert werden
+
+Patientendaten liegen auf unseren Servern in der Türkei, auf verschlüsselten Datenträgern, und werden jede Nacht verschlüsselt gesichert. Jede Praxis sieht nur ihre eigenen Daten.
+
+### Ungenutzte Konten
+
+Ein Konto, das 12 Monate nicht genutzt wurde, erhält eine E-Mail; meldet sich innerhalb von 30 Tagen niemand an, wird es gelöscht (eine letzte Erinnerung kommt 7 Tage vorher). Hat Ihre Praxis Patientendaten, erinnert die E-Mail daran, die Daten vorher im Web-Panel herunterzuladen.

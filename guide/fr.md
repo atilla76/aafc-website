@@ -56,6 +56,24 @@ Choisissez parmi 10 langues dans Paramètres > Langue. Les messages envoyés aux
 
 Les formules sont affichées sur la carte Premium, tout en haut de Paramètres. L'abonnement est souscrit, géré et résilié depuis votre compte App Store ou Google Play. Klirena ne conserve aucune donnée de paiement.
 
+### Notifications
+
+L'application peut envoyer ces notifications sur votre téléphone :
+
+- **Nouveau message :** lorsqu'un patient écrit dans vos Messages connectés. Le nom du patient et le texte ne sont jamais affichés, seulement le nombre de messages non lus.
+- **Annonces Klirena :** nouvelles fonctions et informations importantes (rarement).
+- **Conseils du jour :** au plus un court conseil par jour sur une fonction que votre cabinet n'utilise pas encore. En le touchant, l'écran concerné et une explication pas à pas s'ouvrent. À désactiver dans Réglages > Notifications > Conseils du jour.
+
+Pour couper toutes les notifications, utilisez Réglages du téléphone > Notifications > Klirena.
+
+### Assistant Klirena
+
+Touchez la carte **Assistant Klirena** dans Raccourcis sur l'écran d'accueil et posez vos questions sur votre cabinet et sur Klirena : « Combien de rendez-vous ai-je aujourd'hui ? », « Quels patients ont reçu ce lot ? », « Comment ouvrir la prise de rendez-vous en ligne ? ». L'assistant lit seulement et ne modifie aucune donnée ; les actions qu'il propose apparaissent sous forme de boutons et ne s'exécutent que si vous les touchez. Seul un administrateur peut poser des questions sur la comptabilité. Les noms, numéros de téléphone et données personnelles similaires ne sont pas envoyés au modèle d'IA. L'assistant apparaît dans les offres payantes lorsqu'il est activé pour le cabinet.
+
+### Droit d'encaissement
+
+En plus d'Administrateur et Utilisateur, un utilisateur peut recevoir le **droit d'encaissement** : il voit la carte d'honoraires de la visite qu'il ouvre, saisit le montant et encaisse, mais ne voit ni les totaux mensuels, ni les paiements des autres patients, ni la comptabilité. Le chiffre **Revenu brut ce mois-ci** de l'écran d'accueil n'est visible que des administrateurs.
+
 ## Patients
 
 Tout part de la fiche patient : visites, photos, consentements, rendez-vous, forfaits et compte sont réunis sur un seul écran.
@@ -95,6 +113,14 @@ Envoyez le formulaire par WhatsApp depuis un rendez-vous ou une visite. Il peut 
 ### Supprimer et fusionner des patients
 
 Dans la fiche patient, supprimez le patient depuis le menu. Ses visites, photos et consentements sont supprimés avec lui : assurez-vous donc d'abord. Lors d'un import, les doublons sont ignorés automatiquement.
+
+### Saisie et recherche plus rapides
+
+- **Lire la pièce d'identité :** approchez une carte d'identité ou un passeport à puce du dos du téléphone (NFC). La caméra lit d'abord les lignes de lecture automatique (MRZ) pour déverrouiller la puce ; ensuite nom, numéro du document, date de naissance et sexe sont remplis. Les anciennes cartes sans puce ne fonctionnent pas.
+- **Ajouter depuis les contacts :** choisissez la personne dans les contacts du téléphone ; nom, téléphone et e-mail sont remplis.
+- **Recherche par acte :** taper « filler lèvres » ou « botox » dans la recherche liste les patients ayant eu cet acte, avec la date.
+- **Filtres** au-dessus de la liste : *Contrôle à prévoir* (7 à 45 jours après le dernier acte, sans contrôle), *Anniversaire* (aujourd'hui), *Nouveaux ce mois*, *Consultation* (dernière visite : consultation sans acte). Chaque ligne affiche la dernière visite et, à droite, le prochain rendez-vous.
+- **Rattachement du questionnaire de santé :** un questionnaire envoyé depuis la fiche du patient est rattaché à ce patient. Celui qui vient de la prise de rendez-vous en ligne ou d'un lien général est rattaché automatiquement au patient ayant le même téléphone et le même nom ; en cas d'erreur, utilisez **Retirer le lien** sur le questionnaire.
 
 ## Visites et photos
 
@@ -185,6 +211,14 @@ Dans la fiche patient, appuyez sur l'icône de partage et choisissez les photos.
 ### Documents
 
 Importez les PDF et images tels que résultats d'analyses, comptes rendus d'hospitalisation et rapports extérieurs dans Documents, dans la fiche patient. Vous pouvez aussi les ajouter par glisser-déposer depuis le panel.
+
+### Consignes post-soin
+
+Dans la visite, la carte **Consignes post-soin** permet de choisir le texte adapté à l'acte (p. ex. « ne pas se pencher pendant 4 heures après le botox ») et de l'envoyer au patient par WhatsApp. La carte indique s'il a été envoyé et quand ; **Renvoyer** l'envoie à nouveau. Adaptez les textes avec **Modifier les textes**.
+
+### Autocollants et texte dans les collages
+
+Dans l'éditeur de collage, ajoutez des **autocollants** (repères médicaux, flèches, lignes) et du **texte** ; le logo du cabinet est ajouté en filigrane (téléversez le logo dans Réglages > Informations du cabinet).
 
 ## Consentements
 
@@ -278,6 +312,14 @@ Le moment du contrôle et du renouvellement est calculé automatiquement selon l
 
 L'écran des statistiques indique combien de messages ont été envoyés et combien de patients ont ensuite pris rendez-vous.
 
+### Fermer une journée entière
+
+Dans l'agenda des rendez-vous, ouvrez le menu **⋮** en haut à droite et choisissez **Fermer le Jour** : le jour sélectionné apparaît fermé et ne peut pas être choisi en ligne. **Ouvrir le Jour** dans le même menu le rouvre. La bande de la semaine affiche le nombre de rendez-vous sous chaque jour.
+
+### Vœux d'anniversaire
+
+Les patients dont c'est l'anniversaire aujourd'hui apparaissent sur l'écran d'accueil et dans le filtre **Anniversaire** de Patients. Le bouton WhatsApp prépare un message ; une fois envoyé (ou après leur avoir écrit dans Messages), le patient sort de la liste du jour. Modifiez le texte dans Réglages > Rappels.
+
 ## Messages (WhatsApp, Instagram, Facebook)
 
 Les messages envoyés au numéro WhatsApp Business, au compte Instagram et à la Page Facebook de la clinique arrivent dans une seule boîte de réception Klirena. Cette section apparaît une fois le compte Meta de la clinique connecté. Pour l'instant, nous faisons la connexion avec vous : support@klirena.com.
@@ -352,6 +394,14 @@ En fin de journée, appuyez sur Clôturer la journée. Les encaissements en esp�
 
 « Envoyer au comptable (Excel/CSV) » fournit sous forme de fichier toutes les écritures de la période choisie. Vous pouvez aussi le télécharger depuis l'onglet COMPTABILITÉ du panel.
 
+### Lignes d'honoraires préparées
+
+Quand vous ajoutez des honoraires à une visite, la fenêtre s'ouvre avec des lignes prêtes : d'abord **Consultation**, puis une ligne par acte inscrit dans la visite (p. ex. Consultation / Botox / Mésothérapie). Une consultation sans acte n'a que la ligne consultation. Saisissez les montants ; une ligne sans montant n'est pas enregistrée. Vous pouvez renommer les lignes, en ajouter avec + et choisir le taux de TVA par ligne.
+
+### Facture Klirena (hors Turquie, Portugal et Espagne)
+
+Les cabinets situés hors de Turquie, du Portugal et d'Espagne peuvent émettre la facture PDF de Klirena lors de l'encaissement : saisissez une fois la raison sociale, l'adresse et les données fiscales dans les réglages de facturation ; les numéros se suivent sans trou.
+
 ## Stock
 
 Vous enregistrez les entrées en scannant le QR code de la boîte. La quantité est déduite à l'utilisation sur un patient. On retrouve toujours quel lot a été utilisé pour quel patient.
@@ -387,6 +437,11 @@ Paramètres > Stock (onglet STOCK dans le panel) > Ajouter un produit :
 ### Coût et bénéfice
 
 Si le coût unitaire est saisi à l'entrée du lot, la carte de visite et le rapport de bénéfice calculent le coût réel des produits. Pour les produits dont le prix de la boîte n'a pas été saisi, le rapport affiche l'alerte « coût manquant ».
+
+### Catalogue partagé et flacons ouverts
+
+- Pendant la saisie d'un nom de produit, des **suggestions du catalogue** apparaissent : le nom, l'unité et le code-barres (GTIN) confirmés par d'autres cabinets Klirena pour le même produit. En choisir une remplit les champs.
+- À l'ouverture d'un flacon, touchez **Flacon ouvert**. La carte **Flacons ouverts** (accueil et Stock) indique quand chacun a été ouvert, ce qu'il reste et combien d'heures restent ; enregistrez un flacon périmé avec **Jeter** pour le sortir du stock.
 
 ## Statistiques et rapports
 
@@ -518,3 +573,11 @@ Depuis votre adresse e-mail enregistrée, envoyez à support@klirena.com un e-ma
 | support@klirena.com | Signalement d'un bug, migration de données |
 
 Quand vous signalez un problème, indiquez la version de l'application (tout en bas de Paramètres), le modèle de téléphone, ce que vous faisiez et une capture d'écran où les informations du patient sont masquées.
+
+### Où sont conservées vos données
+
+Les données des patients sont stockées sur nos serveurs en Turquie, sur des disques chiffrés, et sauvegardées chaque nuit sous forme chiffrée. Chaque cabinet ne voit que ses propres données.
+
+### Comptes inutilisés
+
+Un compte inutilisé pendant 12 mois reçoit un e-mail ; si personne ne se connecte dans les 30 jours, le compte est supprimé (un dernier rappel part 7 jours avant). Si votre cabinet a des dossiers patients, l'e-mail vous rappelle de télécharger d'abord vos données depuis le panel web.

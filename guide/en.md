@@ -56,6 +56,24 @@ Choose from 10 languages in Settings > Language. Messages sent to patients, cons
 
 The plans are shown on the Premium card at the top of Settings. The subscription is purchased, managed and cancelled through your App Store or Google Play account. Klirena does not store payment details.
 
+### Notifications
+
+The app can send these notifications to your phone:
+
+- **New message:** when a patient writes to your connected Messages. The notification never shows the patient's name or the message text, only the number of unread messages.
+- **Klirena announcements:** new features and important news (rarely).
+- **Daily tips:** at most one short tip a day about a feature your clinic does not use yet. Tapping it opens the right screen and a step-by-step explanation. Turn them off in Settings > Notifications > Daily tips.
+
+To turn off all notifications, use your phone's Settings > Notifications > Klirena.
+
+### Klirena Assistant
+
+Tap the **Klirena Assistant** card under Shortcuts on the home screen and ask about your clinic and Klirena: "How many appointments do I have today?", "Which patients received this lot?", "How do I open online booking?". The assistant only reads; it never changes records. Actions it suggests appear as buttons and run only when you tap them. Only admins can ask about accounting. Patient names, phone numbers and similar personal data are not sent to the AI model. The assistant appears on paid plans when it is switched on for the clinic.
+
+### Payment permission
+
+Besides Admin and User, a user can be given **payment permission**: they see the fee card of the visit they open, enter the fee and take the payment, but not monthly totals, other patients' payments or accounting. The **Gross income this month** figure on the home screen is shown to admins only.
+
 ## Patients
 
 Everything starts from the patient card: visits, photos, consents, appointments, packages and account are gathered on one screen.
@@ -95,6 +113,14 @@ Send the form by WhatsApp from an appointment or visit; it can also be requested
 ### Deleting and merging patients
 
 A patient is deleted from the menu in the patient details. The patient is removed together with their visits, photos and consents, so be sure first. During import, duplicate patients are skipped automatically.
+
+### Faster entry and search
+
+- **Read from ID:** hold an ID card or passport with a chip to the back of the phone (NFC). First the camera reads the machine-readable lines (MRZ) to unlock the chip; then name, ID/passport number, date of birth and sex are filled in. Older ID cards without a chip do not work.
+- **Add from contacts:** pick the person from your phone's contacts; name, phone and e-mail are filled in.
+- **Search by procedure:** typing "lip filler" or "botox" in the patient search lists the patients who had that procedure, with the date.
+- **Filters** above the list: *Due for follow-up* (7–45 days after the last procedure, no control yet), *Birthday* (today), *New this month*, *Consultation* (last visit was a consultation without procedures). Each row shows the last visit and, on the right, the next appointment.
+- **Health form matching:** a form sent from the patient's page is linked to that patient. A form that comes from online booking or a general link is linked automatically to the patient with the same phone number and name; if it is linked to the wrong patient, use **Remove link** on the form.
 
 ## Visits and photos
 
@@ -185,6 +211,14 @@ In the patient details, tap the share icon and select the photos. A time-limited
 ### Documents
 
 Upload PDFs and images such as lab results, discharge summaries and external reports to Documents in the patient details. You can also add them by drag and drop in the panel.
+
+### Aftercare advice
+
+In the visit, the **Aftercare advice** card lets you pick the text that fits the procedure (e.g. "no bending for 4 hours after botox") and send it to the patient on WhatsApp. The card shows whether and when it was sent; **Again** sends it again. Change the texts to your own advice with **Edit texts**.
+
+### Stickers and text on collages
+
+In the collage editor you can add **stickers** (medical marks, arrows, lines) and **text**; your clinic logo is added as a watermark (upload the logo in Settings > Clinic info).
 
 ## Consents
 
@@ -278,6 +312,14 @@ The time for a check-up and repeat is calculated automatically by procedure (eac
 
 The statistics screen shows how many messages were sent and how many of those patients booked an appointment.
 
+### Closing a whole day
+
+In the appointment book, open the **⋮** menu at the top right and choose **Close Day**: the selected day shows as closed and cannot be chosen in online booking. **Open Day** in the same menu reopens it. The week strip shows the number of appointments under each day.
+
+### Birthday greetings
+
+Patients whose birthday is today appear on the home screen and under the **Birthday** filter in Patients. The WhatsApp button prepares a greeting; once you send it (or write to them in Messages) the patient drops off today's list. Change the text in Settings > Reminders.
+
 ## Messages (WhatsApp, Instagram, Facebook)
 
 Messages sent to the clinic's WhatsApp Business number, Instagram account and Facebook Page arrive in one inbox in Klirena. This section appears once the clinic's Meta account is connected. For now we set up the connection together with you: support@klirena.com.
@@ -352,6 +394,14 @@ At the end of the day, tap Close the day; that day's cash collection is shown an
 
 "Send to accountant (Excel/CSV)" gives all entries of the selected period as a file. It can also be downloaded in the panel from the ACCOUNTING tab.
 
+### Ready-made fee lines
+
+When you add a fee to a visit, the window opens with lines already prepared: **Consultation** first, then one line for each procedure written in the visit (e.g. Consultation / Botox / Mesotherapy). A consultation without procedures gets only the consultation line. Enter the amounts; a line left without an amount is not saved. You can rename lines, add lines with + and choose the VAT rate per line.
+
+### Klirena invoice (outside Türkiye, Portugal and Spain)
+
+Clinics outside Türkiye, Portugal and Spain can issue Klirena's own PDF invoice when taking a payment: enter the clinic's legal name, address and tax details once in the invoice settings; invoice numbers run without gaps.
+
 ## Invoices in Portugal (InvoiceXpress)
 
 Clinics in Portugal issue certified invoice-receipts (fatura-recibo) through InvoiceXpress. You need your own InvoiceXpress account; Klirena does not charge extra. These screens appear only when the clinic phone country code is +351.
@@ -424,6 +474,11 @@ Settings > Stock (STOCK tab in the panel) > Add product:
 ### Cost and profit
 
 If a unit cost is entered when receiving a lot, the visit card and the profit report calculate the real material cost. Products without a box price show a "cost missing" warning in the report.
+
+### Shared product catalogue and open vials
+
+- While you type a product name, **catalogue suggestions** appear: the name, unit and barcode (GTIN) that other Klirena clinics confirmed for the same product. Picking one fills in the fields.
+- When you open a vial, tap **Vial opened**. The **Open vials** card (home screen and Stock) shows when each vial was opened, how much is left and how many hours remain; record an expired one with **Discard** so it leaves the stock.
 
 ## Statistics and reports
 
@@ -555,3 +610,11 @@ Send an e-mail from your registered e-mail address to support@klirena.com with t
 | support@klirena.com | Bug reports, data migration |
 
 When reporting a problem, include the app version (at the very bottom of Settings), the phone model, what you were doing, and a screenshot with patient information covered.
+
+### Where your data is kept
+
+Patient data is stored on our servers in Türkiye, on encrypted disks, and backed up every night in encrypted form. Each clinic sees only its own data.
+
+### Unused accounts
+
+An account that has not been used for 12 months receives an e-mail; if nobody signs in within 30 days, the account is deleted (a last reminder goes out 7 days before). If your clinic has patient records, the e-mail reminds you to download your data from the web panel first.

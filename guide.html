@@ -110,7 +110,25 @@ function show(md){
   el.querySelectorAll('h2,h3').forEach(function(h){n++;h.id='g'+n;if(h.tagName==='H2')toc+='<a href="#g'+n+'">'+esc(h.textContent)+'</a>';});
   document.getElementById('toc').innerHTML=toc;
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
+  else if(!jumped)jumpTo(new URLSearchParams(location.search).get('q'));
   filt();
+}
+// ?q=<topic> (app tips): scroll to the section that best matches the topic's words
+var jumped=false;
+function jumpTo(q){
+  if(!q)return;jumped=true;
+  var w=low(q).split(/[^a-z0-9\u0400-\u04ff\u3131-\ud7a3\u4e00-\u9fff]+/).filter(function(x){return x.length>2||/[\u3131-\ud7a3\u4e00-\u9fff]/.test(x);});
+  if(!w.length)return;
+  var el=document.getElementById('doc'),best=null,bs=0,cur=null,secs=[];
+  [].slice.call(el.children).forEach(function(k){if(/^H[23]$/.test(k.tagName)){cur={h:k,t:''};secs.push(cur);}else if(cur)cur.t+=' '+k.textContent;});
+  var lq=low(q).trim();
+  secs.forEach(function(s){var h=low(s.h.textContent),b=low(s.t),sc=0;
+    if(h.trim()===lq)sc+=100;
+    w.forEach(function(x){if(h.indexOf(x)>=0)sc+=3;else if(b.indexOf(x)>=0)sc+=1;});
+    if(s.h.tagName==='H3')sc+=.5;if(sc>bs){bs=sc;best=s.h;}});
+  if(best&&bs>=2){setTimeout(function(){best.scrollIntoView({behavior:'smooth',block:'start'});
+    best.style.transition='background 1.5s';best.style.background='rgba(184,154,106,.25)';
+    setTimeout(function(){best.style.background='';},2500);},150);}
 }
 function filt(){
   var q=low(document.getElementById('q').value.trim()),el=document.getElementById('doc');

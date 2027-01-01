@@ -934,6 +934,7 @@ select option,select optgroup{background:#1C1929;color:#F5F1EB}
         <div id="annPrev"></div>
       </div>
       <div class="imp-step"><h3>Gönderilenler ve planlananlar</h3><div id="annList"></div></div>
+      <div class="imp-step"><h3>Günlük ipuçları</h3><div class="hint" style="margin-bottom:8px">Her gün 12:07’de, son 30 günde kullanılan kliniklerin yöneticisine, kliniğin kullanmadığı ilk özellik hakkında en fazla bir bildirim gider. Kullanıcı Ayarlar › Günlük ipuçları ile kapatabilir.</div><div id="tipList"></div></div>
     </div>
   </div>
   <div class="tcontent" id="tab-onb" style="flex-direction:column">
@@ -5163,7 +5164,9 @@ var REL_ITEMS=[
  ['weekspan','Randevu Defteri: ay sınırını aşan haftada (ör. 28 Ara – 3 Oca) tüm günlerin randevu sayıları ve kapalı günler ilk açılışta görünüyor (güne dokunmadan)','1.2.17'],
  ['applinkkl','Android: klirena.com bağlantısı uygulamada açılıyor; Play Console › Derin bağlantılar’da aafclinic.com uyarısı kalktı','1.2.17'],
  ['holidays','Online randevu › Ayarlar: “Resmi tatillerde online randevuyu kapat” açık; randevu defterinde 2027 resmi tatilleri (ör. 9–11 Mart, 23 Nisan) kapalı görünüyor ve online randevu sayfasında o günler seçilemiyor; kapatınca açılıyor (panel + uygulama)','1.2.17'],
- ['plconsultf','Hastalar: “Muayene” filtresine dokununca yalnız son ziyareti işlemsiz muayene olan hastalar listeleniyor (uygulama + panel)','1.2.17']
+ ['plconsultf','Hastalar: “Muayene” filtresine dokununca yalnız son ziyareti işlemsiz muayene olan hastalar listeleniyor (uygulama + panel)','1.2.17'],
+ ['tipsset','Ayarlar › Günlük ipuçları: açık/kapalı değişiyor, uygulama kapatılıp açılınca aynı kalıyor','1.2.17'],
+ ['tipcard','İpucu bildirimine dokununca ipucu kartı açılıyor; “Ekrana git” doğru ekranı, “Kılavuzda ayrıntılı oku” kılavuzun ilgili bölümünü açıyor','1.2.17']
 ];
 // items with a 3rd field count only from that version on (older rounds keep their own list)
 function relVer(v){return String(v||'').split('.').map(function(n){return ('000'+(parseInt(n,10)||0)).slice(-3);}).join('.');}
@@ -5172,7 +5175,13 @@ function relVer(v){return String(v||'').split('.').map(function(n){return ('000'
 function relItems(x){var v=relVer(x.version),cum=v<relVer('1.2.17');return REL_ITEMS.filter(function(it){return !it[2]||(cum?v>=relVer(it[2]):v===relVer(it[2]));});}
 var relRuns=[],relOpen=null;
 var ANN_L={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',pt:'Português',ru:'Русский',ko:'한국어',zh:'中文'};
-async function annLoad(){annCount();annList();}
+async function annLoad(){annCount();annList();tipList();}
+async function tipList(){var box=document.getElementById('tipList');if(!box)return;
+  var r=await db.from('tip_log').select('clinic_id,key,sent_at,devices').order('sent_at',{ascending:false}).limit(60);
+  if(r.error){box.innerHTML=mxE(r.error.message);return;}
+  var t=await db.from('tip_texts').select('key,label').eq('lang','tr'),lb={};(t.data||[]).forEach(function(x){lb[x.key]=x.label;});
+  var d=r.data||[];if(!d.length){box.innerHTML='<span class="hint">Henüz ipucu gönderilmedi.</span>';return;}
+  box.innerHTML='<div class="imp-wrap" style="max-height:360px"><table class="fmt"><tr><th>Zaman</th><th>Klinik</th><th>İpucu</th><th>Cihaz</th></tr>'+d.map(function(x){return '<tr><td>'+mxE(new Date(x.sent_at).toLocaleString('tr-TR'))+'</td><td>'+mxE(String(x.clinic_id).slice(0,8))+'</td><td>'+mxE(lb[x.key]||x.key)+'</td><td>'+(x.devices==null?'–':x.devices)+'</td></tr>';}).join('')+'</table></div>';}
 async function annCount(){var el=document.getElementById('annDev');if(!el)return;el.textContent='';
   var r=await db.functions.invoke('push-broadcast',{body:{count:document.getElementById('annAud').value}});
   if(r.data&&r.data.devices!=null)el.textContent=r.data.devices+' cihaz';}
